@@ -68,6 +68,43 @@ def test_adversarial_below_golden_ratio_fails():
     assert d_phi[1] < 0, "Adversarial check failed: C=6.40 must violate AND_2 at golden ratio!"
 
 
+def test_gradient_enclosures_match_finite_differences():
+    """Adversarial check: every analytic interval gradient MUST contain exact central differences!"""
+    eps = vfl.ONE >> 24
+    pot_rof = vfl.SmoothLyapunovPotential("ROF_poly2", (6469, 1000), (6469, 1000), (7839, 1000), [(-2238, 1000), (2044, 1000)])
+    pot_dt = vfl.SmoothLyapunovPotential("RODT_poly4", (4257, 1000), (17539, 10000), (41772, 10000), [(-7649, 10000), (30569, 10000), (-45000, 10000), (22473, 10000)])
+
+    # 1. Check and2_grad_iv at multiple interior points:
+    for n1, n2 in [(1, 16), (3, 16), (5, 8), (11, 16), (3, 31)]:
+        p1, p2 = (n1 * vfl.ONE) // 32, (n2 * vfl.ONE) // 32
+        g1, g2 = vfl.and2_grad_iv(pot_rof, p1 - eps, p1 + eps, p2 - eps, p2 + eps)
+        fd1 = (vfl.and2_delta_pt(pot_rof, p1 + eps, p2)[0] - vfl.and2_delta_pt(pot_rof, p1 - eps, p2)[1]) * (vfl.ONE // (2 * eps))
+        fd1_hi = (vfl.and2_delta_pt(pot_rof, p1 + eps, p2)[1] - vfl.and2_delta_pt(pot_rof, p1 - eps, p2)[0]) * (vfl.ONE // (2 * eps))
+        assert g1[0] <= fd1_hi and fd1 <= g1[1], f"and2 g1 mismatch at {(n1, n2)}"
+        fd2 = (vfl.and2_delta_pt(pot_rof, p1, p2 + eps)[0] - vfl.and2_delta_pt(pot_rof, p1, p2 - eps)[1]) * (vfl.ONE // (2 * eps))
+        fd2_hi = (vfl.and2_delta_pt(pot_rof, p1, p2 + eps)[1] - vfl.and2_delta_pt(pot_rof, p1, p2 - eps)[0]) * (vfl.ONE // (2 * eps))
+        assert g2[0] <= fd2_hi and fd2 <= g2[1], f"and2 g2 mismatch at {(n1, n2)}"
+
+    # 2. Check mux_half_grad_iv (explicitly including (1/32, 6/32) and (3/32, 10/32)):
+    for n1, n2 in [(1, 6), (3, 10), (2, 14), (5, 16), (8, 22)]:
+        p1, p2 = (n1 * vfl.ONE) // 32, (n2 * vfl.ONE) // 32
+        g1, g2 = vfl.mux_half_grad_iv(pot_dt, p1 - eps, p1 + eps, p2 - eps, p2 + eps)
+        fd1_lo = (vfl.mux_half_delta_pt(pot_dt, p1 + eps, p2)[0] - vfl.mux_half_delta_pt(pot_dt, p1 - eps, p2)[1]) * (vfl.ONE // (2 * eps))
+        fd1_hi = (vfl.mux_half_delta_pt(pot_dt, p1 + eps, p2)[1] - vfl.mux_half_delta_pt(pot_dt, p1 - eps, p2)[0]) * (vfl.ONE // (2 * eps))
+        assert g1[0] <= fd1_hi and fd1_lo <= g1[1], f"rodt g1 mismatch at {(n1, n2)}"
+        fd2_lo = (vfl.mux_half_delta_pt(pot_dt, p1, p2 + eps)[0] - vfl.mux_half_delta_pt(pot_dt, p1, p2 - eps)[1]) * (vfl.ONE // (2 * eps))
+        fd2_hi = (vfl.mux_half_delta_pt(pot_dt, p1, p2 + eps)[1] - vfl.mux_half_delta_pt(pot_dt, p1, p2 - eps)[0]) * (vfl.ONE // (2 * eps))
+        assert g2[0] <= fd2_hi and fd2_lo <= g2[1], f"rodt g2 mismatch at {(n1, n2)}"
+
+    # 3. Check _rodt_edge_grad_iv at p1 = 0:
+    for n2 in [2, 5, 12, 20, 28]:
+        p2 = (n2 * vfl.ONE) // 32
+        g2 = vfl._rodt_edge_grad_iv(pot_dt, p2 - eps, p2 + eps)
+        fd2_lo = (vfl.mux_half_delta_pt(pot_dt, 0, p2 + eps)[0] - vfl.mux_half_delta_pt(pot_dt, 0, p2 - eps)[1]) * (vfl.ONE // (2 * eps))
+        fd2_hi = (vfl.mux_half_delta_pt(pot_dt, 0, p2 + eps)[1] - vfl.mux_half_delta_pt(pot_dt, 0, p2 - eps)[0]) * (vfl.ONE // (2 * eps))
+        assert g2[0] <= fd2_hi and fd2_lo <= g2[1], f"rodt edge g2 mismatch at {n2}/32"
+
+
 def test_verification_summary_present_and_clean():
     summary_path = ROOT / "data" / "verification_summary.json"
     if summary_path.exists():

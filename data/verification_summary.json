@@ -39,7 +39,7 @@
     "unresolved_boxes": 0,
     "min_Delta_interior_lo": "[0.00000001, 0.00000002]",
     "min_Delta_strip_lo": "[0.00000937, 0.00000938]",
-    "nonasymp_cornerA_delta_over_beta2_lo": "[0.736080, 0.736081]",
+    "nonasymp_cornerA_delta_over_beta2_lo": "[0.704143, 0.704144]",
     "nonasymp_topTail_delta_over_beta2_lo": "[3.253995, 3.253996]",
     "boundary_W_ge_h2V_boxes": 5,
     "nonasymp_1d_floor_tail_lo": "[7.602367, 7.602368]",
@@ -51,11 +51,11 @@
     "w0": "1853/1000 (1.853)",
     "a": "102/25 (4.08)",
     "domain": "ALL of [0, 1]^2 (zero asymptotic O(.) gaps)",
-    "interior_boxes": 10441,
-    "boundary_strip_boxes": 9049,
+    "interior_boxes": 8737,
+    "boundary_strip_boxes": 5611,
     "interior_unresolved": 0,
     "interior_min_lo": "[0.00000110, 0.00000111]",
-    "strip_min_lo": "[0.00000017, 0.00000018]",
+    "strip_min_lo": "[0.00000058, 0.00000059]",
     "nonasymp_corner1_lo": "[0.100657, 0.100658]",
     "edge_p1_0_boxes": 79,
     "edge_unresolved": 0,
@@ -75,10 +75,10 @@
       22473
     ],
     "domain": "ALL of [0, 1]^2 (zero asymptotic O(.) gaps)",
-    "interior_boxes": 16707,
-    "boundary_strip_boxes": 10609,
+    "interior_boxes": 13633,
+    "boundary_strip_boxes": 6520,
     "interior_unresolved": 0,
-    "interior_min_lo": "[0.00000021, 0.00000022]",
+    "interior_min_lo": "[0.00000103, 0.00000104]",
     "strip_min_lo": "[0.00000026, 0.00000027]",
     "nonasymp_corner1_lo": "[0.059696, 0.059697]",
     "edge_p1_0_boxes": 123,
@@ -93,7 +93,16 @@
     "rodt_witness_ratio_iv": "[4.2394688735, 4.2394688736]",
     "rodt_witness_gamma_iv": "[6.76412323, 6.76412324]",
     "rodt_witness_H_nu_iv": "[23.25619379, 23.25619380]",
-    "rodt_witness_top_node": "('MUX', 0, 8)",
+    "rodt_witness_top_node": "('MUX', 35, 0, 8)",
+    "rodt_witness_exact_depth": 37,
+    "self_contained_separation_witnesses": {
+      "rodt_2node_1_5_2_5_plus5_ratio_iv": "[4.15926522, 4.15926523]",
+      "rodt_3node_1_7_2_7_3_7_plus3_ratio_iv": "[4.23194245, 4.23194246]",
+      "rof_tribes_OR68_AND3_ratio_iv": "[5.03479871, 5.03479872]",
+      "rof_balanced_depth24_ops": "OAAOAOOAAOAOOAOAAOOAAOOA",
+      "rof_balanced_depth24_ratio_iv": "[6.30223324, 6.30223325]",
+      "single_lex_3_8_rodt_ratio_iv": "[1.77353374, 1.77353375]"
+    },
     "direct_fwht_identities": {
       "AND2_OR2_exact_p": "9/16",
       "AND2_OR2_exact_gamma": "32/21",
@@ -165,5 +174,5 @@
     "Hc_phi_iv": "[1.5523721117, 1.5523721118]",
     "core_phi_iv": "[6.5759537915, 6.5759537916]"
   },
-  "master_sha256": "7a4b888798751d5e0466f6a73769238edd0c8efbd8e926a3c96f61b8724a100d"
+  "master_sha256": "669e3063e2e481ec0636da6df2d863296f1a27664ad6b0289411ae59fb0a269d"
 }

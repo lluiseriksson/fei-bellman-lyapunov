@@ -15,26 +15,12 @@ namespace FEILyapunov
 -- Part 1: Abstract Read-Once Formula & Decision Tree Structural Induction
 -- ============================================================================
 
-/-- Read-once Boolean formulas over {AND_2, OR_2, NOT}. -/
-inductive ROFormula where
-  | var  : Nat → ROFormula
-  | neg  : ROFormula → ROFormula
-  | and2 : ROFormula → ROFormula → ROFormula
-  | or2  : ROFormula → ROFormula → ROFormula
-  deriving Repr
-
-/-- Exact semantic data (scaled integer arithmetic) carried by a read-once node. -/
-structure ROStats where
-  p     : Int   -- acceptance bias parameter (scaled)
-  gamma : Int   -- normalized total influence I / (4p(1-p))
-  hNu   : Int   -- conditional non-constant Fourier entropy H_nu
-
 /--
   Theorem 1 (Abstract Read-Once Formula Lyapunov Induction):
   If a potential `W : Int → Int` satisfies:
     (1) base case: `W p_var ≤ C` (at uniform variables where `gamma = 1, hNu = 0`),
     (2) negation symmetry: `W (negP p) = W p`,
-    (3) conjunction step: `Hc + b1 * W p1 + b2 * W p2 ≥ W pOut` (written with non-negative
+    (3) conjunction step: `D * Hc + D * Wout ≤ b1 * W1 + b2 * W2` (written with non-negative
         integer weights `b1, b2 ≥ 0` and scaled denominator `D > 0`),
   then EVERY read-once formula `F` of arbitrary depth and topology satisfies
     `hNu(F) + W(p(F)) ≤ C * gamma(F)`.
@@ -420,6 +406,26 @@ theorem npn_3bit_exhaustive_256 :
     all14Distinct = true ∧
     (List.range 256).all isCoveredBy14NPN = true := by decide
 
+/--
+  Theorem 21 (Exact Integer Solution of the 2-Node RODT Recurrence A=(0,B), B=(A,NOT B)):
+  At fixed point p_A = 1/5, p_B = 2/5:
+    Node A: w0 = 1/4, w2a = 3/8  => beta0 = 5/8, beta2 = 3/4, Hc(A) = 11/4 - (3/4)*log2(3).
+    Node B: w0 = 1/6, w1a = 1/6, w2a = 1/4 => beta0 = 7/12, beta1 = 1/3, beta2 = 1/2, Hc(B) = 3/2 + (1/2)*log2(3).
+  The exact linear system has solution gamma(A) = 3, gamma(B) = 19/6,
+  H_nu(B) = 29/3 + log2(3), and exact log2(3) cancellation yielding H_nu(A) = 10!
+  Verified in integer coordinates of Q + Q*log2(3).
+-/
+theorem rodt_2node_exact_integer_solution :
+    -- gamma equations: 8*gA = 5 + 6*gB and 12*gB = 7 + 4*gA + 6*gB with gA = 3, gB = 19/6 (scaled by 6):
+    8 * (6 * 3) = 5 * 6 + 6 * 19 ∧
+    12 * 19 = 7 * 6 + 4 * (6 * 3) + 6 * 19 ∧
+    -- H_nu rational parts: hA = 10, hB_rat = 29/3 (scaled by 12 and 6):
+    12 * 10 = 11 * 3 + 3 * (3 * 29 / 3) ∧
+    6 * 29 = 9 * 3 + 2 * (3 * 10) + 3 * 29 ∧
+    -- H_nu log2(3) parts: cA = 0, cB = 1 => 4*cA = -3 + 3*cB and 2*cB = 1 + 0 + cB:
+    4 * (0 : Int) = -3 + 3 * 1 ∧
+    2 * (1 : Int) = 1 + 1 := by decide
+
 -- Axiom audits (verified clean via GitHub Actions CI)
 #print axioms ro_and2_step_induction
 #print axioms balanced_subtractive_fei
@@ -441,5 +447,6 @@ theorem npn_3bit_exhaustive_256 :
 #print axioms fwht_and2or2_exact
 #print axioms fwht_maj3_and_mux3_exact
 #print axioms npn_3bit_exhaustive_256
+#print axioms rodt_2node_exact_integer_solution
 
 end FEILyapunov

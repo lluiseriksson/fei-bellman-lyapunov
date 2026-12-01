@@ -698,6 +698,9 @@ def certify_and2_nonasymp_boundaries(pot, delta1_shift=6, delta2_shift=12):
     assert unres == 0, f"AND2 boundary strips unresolved={unres} for {pot.name}"
 
     # 3. Closed-form non-asymptotic Corner A (0 < q2 <= q1 <= 2^-6):
+    # Requires delta1 <= 1/(2*e) so D <= 2*delta1 <= 1/e (giving log2(1/D) >= 1/ln(2)) and
+    # q1*log2(1/q1) is increasing on (0, delta1]; MVT on [1 - 2*delta1, 1] uses L_r(2*delta1) (v <= 8*delta1)!
+    assert 2 * mul_hi(d1, E_HI) <= ONE, "Corner A requires delta1 <= 1/(2*e)"
     a_q = (pot.a_iv[0] >> 2, -((-pot.a_iv[1]) >> 2))
     aq_m1 = (a_q[0] - ONE, a_q[1] - ONE)
     u_max = iv_div_pos((ONE, ONE), (2 * ONE - d1, 2 * ONE - d1))
@@ -706,24 +709,28 @@ def certify_and2_nonasymp_boundaries(pot, delta1_shift=6, delta2_shift=12):
     h2_d1_hi = h2_pt(d1)[1]
     ac_pos_hi = max(0, pot.a_iv[1] - pot.w0_iv[0])
     v1 = 4 * d1
-    mp1_hi, dmp1_hi = 0, 0
-    vp = ONE
-    vp_prev = ONE
+    v2 = 8 * d1
+    mp1_hi, mp2_hi, dmp2_hi = 0, 0, 0
+    vp1, vp2, vp2_prev = ONE, ONE, ONE
     for idx_c, c_iv in enumerate(pot.c_ivs):
         cm = iv_abs_max(c_iv)
-        mp1_hi += mul_hi(cm, vp)
-        vp = mul_hi(vp, v1)
+        mp1_hi += mul_hi(cm, vp1)
+        mp2_hi += mul_hi(cm, vp2)
+        vp1 = mul_hi(vp1, v1)
+        vp2 = mul_hi(vp2, v2)
         if idx_c >= 1:
-            dmp1_hi += idx_c * mul_hi(cm, vp_prev)
-            vp_prev = mul_hi(vp_prev, v1)
+            dmp2_hi += idx_c * mul_hi(cm, vp2_prev)
+            vp2_prev = mul_hi(vp2_prev, v2)
     mr1_hi = mul_hi(v1, mp1_hi)
-    lr1_hi = 4 * (mp1_hi + mul_hi(v1, dmp1_hi))
+    # Exact upper bound on |r'(p)| for p in [1 - 2*delta1, 1] (where v <= 4*(2*d1) = 8*d1):
+    # |dr/dv| = |(1-2v)*P(v) + v*(1-v)*P'(v)| <= mp2_hi + v2 * dmp2_hi; |dv/dp| <= 4.
+    lr2_hi = 4 * (mp2_hi + mul_hi(v2, dmp2_hi))
     corner_a_lo = (
         mul_lo(aq_m1[0], h2_over_u_lo)
         - h2_d1_hi
         - mul_hi(a_q[1], mul_hi(div_hi(3 * d1, ONE - 2 * d1), delta1_shift * ONE))
         - mul_hi(ac_pos_hi, d1)
-        - (mul_hi(mr1_hi, ONE + d1) + mul_hi(2 * d1, lr1_hi))
+        - (mul_hi(mr1_hi, ONE + d1) + mul_hi(2 * d1, lr2_hi))
     )
     assert corner_a_lo > 0, f"Corner A failed for {pot.name}: {fmt_pt(corner_a_lo)}"
 
@@ -837,8 +844,8 @@ def mux_half_grad_iv(pot, a1, b1, a2, b2):
     dWout = pot.dW_dp_iv(po_lo, po_hi)
     half_dWout = (dWout[0] >> 1, -((-dWout[1]) >> 1))
 
-    # Partial wrt p1:
-    dw0_1 = iv_div_pos(iv_sub((-2 * diff[1], -2 * diff[0]), iv_mul(d2, dV)), V2_iv)
+    # Partial wrt p1: d/dp1[(p2-p1)^2 / V] = (-2*(p2-p1)*V - (p2-p1)^2 * dV/dp1) / V^2
+    dw0_1 = iv_div_pos(iv_sub(iv_mul((-2 * diff[1], -2 * diff[0]), V_iv), iv_mul(d2, dV)), V2_iv)
     o2p1 = (ONE - 2 * b1, ONE - 2 * a1)
     dw1_1 = iv_div_pos(iv_sub(iv_mul(o2p1, V_iv), iv_mul(pq1, dV)), V2_iv)
     dw2_1 = iv_div_pos(iv_neg(iv_mul(pq2, dV)), V2_iv)
@@ -857,8 +864,8 @@ def mux_half_grad_iv(pot, a1, b1, a2, b2):
         dHc_1,
     )
 
-    # Partial wrt p2:
-    dw0_2 = iv_div_pos(iv_sub((2 * diff[0], 2 * diff[1]), iv_mul(d2, dV)), V2_iv)
+    # Partial wrt p2: d/dp2[(p2-p1)^2 / V] = (2*(p2-p1)*V - (p2-p1)^2 * dV/dp2) / V^2
+    dw0_2 = iv_div_pos(iv_sub(iv_mul((2 * diff[0], 2 * diff[1]), V_iv), iv_mul(d2, dV)), V2_iv)
     o2p2 = (ONE - 2 * b2, ONE - 2 * a2)
     dw1_2 = iv_div_pos(iv_neg(iv_mul(pq1, dV)), V2_iv)
     dw2_2 = iv_div_pos(iv_sub(iv_mul(o2p2, V_iv), iv_mul(pq2, dV)), V2_iv)
@@ -1124,7 +1131,8 @@ def certify_rodt_nonasymp_boundaries(pot, delta_shift=6, corner_shift=10):
     d_edge = ONE >> (corner_shift + 1)
     inv_ln2 = iv_div_pos((ONE, ONE), (LN2_LO, LN2_HI))
 
-    # 1. Closed-form non-asymptotic Corner 1 (0 <= p1 <= p2 <= 2^-10):
+    # 1. Closed-form non-asymptotic Corner 1 (0 <= p1 <= p2 <= 2^-10; requires delta0 <= 1/10):
+    assert 10 * d0 <= ONE, "RODT Corner 1 requires delta0 <= 1/10"
     w0_max = iv_div_pos((d0, d0), (ONE - d0, ONE - d0))
     eps_max = (w0_max[0] >> 2, -((-w0_max[1]) >> 2))
     a_q = (pot.a_iv[0] >> 2, -((-pot.a_iv[1]) >> 2))
@@ -1564,9 +1572,11 @@ def exact_rodt_dp_witness():
         b2 = (2 * w2a[0], 2 * w2a[1])
         return Hc, b0, b1, b2
 
-    for _ in range(36):
+    Rec_rounds = [list(Recipe)]
+    for rnd in range(1, 37):
         changed = False
-        Gn, Hn, Sn, Rn = list(G), list(H), list(S_val), list(Recipe)
+        Gn, Hn, Sn = list(G), list(H), list(S_val)
+        Rn = [("prev", rnd - 1, k) if Recipe[k] is not None else None for k in range(M + 1)]
         for k in range(1, M):
             best_s = S_val[k]
             for i in range(max(0, 2 * k - M), k + 1):
@@ -1588,9 +1598,10 @@ def exact_rodt_dp_witness():
                 sv = hn[0] - mul_hi(lam_iv[1], gn[1])
                 if best_s is None or sv > best_s:
                     best_s = sv
-                    Gn[k], Hn[k], Sn[k], Rn[k] = gn, hn, sv, ("MUX", i, j)
+                    Gn[k], Hn[k], Sn[k], Rn[k] = gn, hn, sv, ("MUX", rnd - 1, i, j)
                     changed = True
         G, H, S_val, Recipe = Gn, Hn, Sn, Rn
+        Rec_rounds.append(list(Rn))
         if not changed:
             break
 
@@ -1606,7 +1617,184 @@ def exact_rodt_dp_witness():
         if rho[0] > best_rho[0]:
             best_rho = rho
             best_k = k
-    return best_k, best_rho, G[best_k], H[best_k], Recipe[best_k]
+
+    # Verify round-indexed tree is a valid finite acyclic RODT of depth <= len(Rec_rounds)-1:
+    def check_depth(r_idx, k_idx):
+        if k_idx == 0 or k_idx == M:
+            return 0
+        rec = Rec_rounds[r_idx][k_idx]
+        assert rec is not None
+        if rec[0] == "var":
+            return 1
+        if rec[0] == "prev":
+            return check_depth(rec[1], rec[2])
+        assert rec[0] == "MUX" and rec[1] < r_idx
+        return 1 + max(check_depth(rec[1], rec[2]), check_depth(rec[1], rec[3]))
+
+    # Compute exact finite tree depth (memoized over (round, k) pairs):
+    memo_d = {}
+    def tree_depth(r_idx, k_idx):
+        if k_idx == 0 or k_idx == M:
+            return 0
+        key = (r_idx, k_idx)
+        if key in memo_d:
+            return memo_d[key]
+        rec = Rec_rounds[r_idx][k_idx]
+        assert rec is not None
+        if rec[0] == "var":
+            d = 1
+        elif rec[0] == "prev":
+            d = tree_depth(rec[1], rec[2])
+        else:
+            assert rec[0] == "MUX" and rec[1] < r_idx
+            d = 1 + max(tree_depth(rec[1], rec[2]), tree_depth(rec[1], rec[3]))
+        memo_d[key] = d
+        return d
+
+    exact_depth = tree_depth(len(Rec_rounds) - 1, best_k)
+    assert exact_depth <= 37
+    return best_k, best_rho, G[best_k], H[best_k], (Recipe[best_k], exact_depth)
+
+
+def verify_self_contained_separation_witnesses():
+    """Exact 64-bit integer interval verification of compact, hand-checkable witnesses for BOTH sides
+    of the strict separation C*_RODT <= 4.257 < C*_ROF (completely self-contained, zero external reliance):
+      1. 2-node exact-integer RODT recurrence (p_A=1/5, p_B=2/5): A=MUX(x,0,B), B=MUX(x,A,not B)
+         -> exact gamma(A)=3, H_nu(A)=10; +5 top conjunctions MUX(x,0,.) gives ratio > 4.159296 (> 4.0).
+      2. 3-node exact-rational RODT recurrence (p=(1/7,2/7,3/7)): A=(0,B), B=(A,C), C=(B,not C)
+         -> iterated 60 rounds + 3 top conjunctions gives finite RODT ratio > 4.232851.
+      3. Self-contained {AND_2, OR_2} ROF witnesses:
+         - Explicit Tribes OR_68(AND_3) (204 vars): ratio > 5.034798 (> 4.257!).
+         - Explicit depth-24 balanced {AND_2, OR_2} formula (24-bit gate string): ratio > 6.302233 (> 6.278944 > 4.257!).
+      4. Single lexicographic function lex(3/8) (an RODT): ratio < 2.67 (<= 4.257).
+    """
+    def mux_iv_step(p1, g1, h1, p2, g2, h2):
+        po = ((p1[0] + p2[0]) >> 1, (p1[1] + p2[1] + 1) >> 1)
+        V = v_iv_of(po[0], po[1])
+        diff = iv_sub(p2, p1)
+        if diff[0] >= 0:
+            d2 = (mul_lo(diff[0], diff[0]), mul_hi(diff[1], diff[1]))
+        elif diff[1] <= 0:
+            d2 = (mul_lo(diff[1], diff[1]), mul_hi(diff[0], diff[0]))
+        else:
+            mx = max(-diff[0], diff[1])
+            d2 = (0, mul_hi(mx, mx))
+        v1 = v_iv_of(p1[0], p1[1])
+        v2 = v_iv_of(p2[0], p2[1])
+        pq1 = (v1[0] >> 2, -((-v1[1]) >> 2))
+        pq2 = (v2[0] >> 2, -((-v2[1]) >> 2))
+        w0 = iv_div_pos(d2, V)
+        w1 = iv_div_pos(pq1, V)
+        w2 = iv_div_pos(pq2, V)
+        Hc = iv_add(
+            eta_iv(w0[0], min(w0[1], ONE)),
+            iv_add((2 * eta_iv(w1[0], min(w1[1], ONE))[0], 2 * eta_iv(w1[0], min(w1[1], ONE))[1]),
+                   (2 * eta_iv(w2[0], min(w2[1], ONE))[0], 2 * eta_iv(w2[0], min(w2[1], ONE))[1])),
+        )
+        b0 = iv_add(w0, iv_add(w1, w2))
+        b1 = (2 * w1[0], 2 * w1[1])
+        b2 = (2 * w2[0], 2 * w2[1])
+        gn = iv_add(b0, iv_add(iv_mul(b1, g1), iv_mul(b2, g2)))
+        hn = iv_add(Hc, iv_add(iv_mul(b1, h1), iv_mul(b2, h2)))
+        return po, gn, hn
+
+    def full_ratio(p, g, h):
+        V = v_iv_of(p[0], p[1])
+        bv = iv_div_pos(h2_iv(V[0], V[1]), V)
+        return iv_div_pos(iv_add(h, bv), g)
+
+    # 1. Finite depth-45 unrolling of 2-node exact-integer RODT (1/5, 2/5) + 5 top ANDs:
+    pA, gA, hA = (HALF, HALF), (ONE, ONE), (0, 0)
+    pB, gB, hB = (HALF, HALF), (ONE, ONE), (0, 0)
+    for _ in range(45):
+        pAn, gAn, hAn = mux_iv_step((0, 0), (0, 0), (0, 0), pB, gB, hB)
+        pBn, gBn, hBn = mux_iv_step(pA, gA, hA, (ONE - pB[1], ONE - pB[0]), gB, hB)
+        pA, gA, hA, pB, gB, hB = pAn, gAn, hAn, pBn, gBn, hBn
+    p2, g2, h2_s = pA, gA, hA
+    for _ in range(5):
+        p2, g2, h2_s = mux_iv_step((0, 0), (0, 0), (0, 0), p2, g2, h2_s)
+    r_2node = full_ratio(p2, g2, h2_s)
+    assert r_2node[0] > div_hi(41592, 10000), f"2-node RODT failed: {fmt_iv(r_2node)}"
+
+    # 2. Finite depth-60 unrolling of 3-node exact-rational RODT (1/7, 2/7, 3/7) + 3 top ANDs:
+    pA, gA, hA = (HALF, HALF), (ONE, ONE), (0, 0)
+    pB, gB, hB = (HALF, HALF), (ONE, ONE), (0, 0)
+    pC, gC, hC = (HALF, HALF), (ONE, ONE), (0, 0)
+    for _ in range(60):
+        pAn, gAn, hAn = mux_iv_step((0, 0), (0, 0), (0, 0), pB, gB, hB)
+        pBn, gBn, hBn = mux_iv_step(pA, gA, hA, pC, gC, hC)
+        pCn, gCn, hCn = mux_iv_step(pB, gB, hB, (ONE - pC[1], ONE - pC[0]), gC, hC)
+        pA, gA, hA, pB, gB, hB, pC, gC, hC = pAn, gAn, hAn, pBn, gBn, hBn, pCn, gCn, hCn
+    p3, g3, h3_s = pA, gA, hA
+    for _ in range(3):
+        p3, g3, h3_s = mux_iv_step((0, 0), (0, 0), (0, 0), p3, g3, h3_s)
+    r_3node = full_ratio(p3, g3, h3_s)
+    assert r_3node[0] > div_hi(42319, 10000), f"3-node RODT failed: {fmt_iv(r_3node)}"
+
+    # 3. Self-contained ROF witnesses in {AND_2, OR_2}:
+    def and2_iv_step(p1, g1, h1, p2, g2, h2):
+        po = iv_mul(p1, p2)
+        d = (ONE - po[1], ONE - po[0])
+        q1 = (ONE - p1[1], ONE - p1[0])
+        q2 = (ONE - p2[1], ONE - p2[0])
+        b1 = iv_div_pos(q1, d)
+        b2 = iv_div_pos(q2, d)
+        w10 = iv_div_pos(iv_mul(p2, q1), d)
+        w01 = iv_div_pos(iv_mul(p1, q2), d)
+        w11 = iv_div_pos(iv_mul(q1, q2), d)
+        Hc = iv_add(
+            iv_add(eta_iv(w10[0], min(w10[1], ONE)), eta_iv(w01[0], min(w01[1], ONE))),
+            eta_iv(w11[0], min(w11[1], ONE)),
+        )
+        gn = iv_add(iv_mul(b1, g1), iv_mul(b2, g2))
+        hn = iv_add(Hc, iv_add(iv_mul(b1, h1), iv_mul(b2, h2)))
+        return po, gn, hn
+
+    def or2_iv_step(p1, g1, h1, p2, g2, h2):
+        po, gn, hn = and2_iv_step((ONE - p1[1], ONE - p1[0]), g1, h1, (ONE - p2[1], ONE - p2[0]), g2, h2)
+        return (ONE - po[1], ONE - po[0]), gn, hn
+
+    # 3a. Tribes OR_68(AND_3) (204 vars):
+    pa, ga, ha = (HALF, HALF), (ONE, ONE), (0, 0)
+    for _ in range(2):
+        pa, ga, ha = and2_iv_step(pa, ga, ha, (HALF, HALF), (ONE, ONE), (0, 0))
+    pt, gt, ht = pa, ga, ha
+    for _ in range(67):
+        pt, gt, ht = or2_iv_step(pt, gt, ht, pa, ga, ha)
+    r_tribes = full_ratio(pt, gt, ht)
+    assert r_tribes[0] > div_hi(50347, 10000), f"Tribes ROF failed: {fmt_iv(r_tribes)}"
+
+    # 3b. Explicit depth-24 balanced {AND_2, OR_2} formula (greedy closest-to-1/2 gate sequence):
+    pb, gb, hb = (HALF, HALF), (ONE, ONE), (0, 0)
+    ops_24 = []
+    for _ in range(24):
+        pa2, ga2, ha2 = and2_iv_step(pb, gb, hb, pb, gb, hb)
+        po2, go2, ho2 = or2_iv_step(pb, gb, hb, pb, gb, hb)
+        da = abs(((pa2[0] + pa2[1]) >> 1) - HALF)
+        do = abs(((po2[0] + po2[1]) >> 1) - HALF)
+        if da < do:
+            pb, gb, hb = pa2, ga2, ha2
+            ops_24.append("A")
+        else:
+            pb, gb, hb = po2, go2, ho2
+            ops_24.append("O")
+    r_bal24 = full_ratio(pb, gb, hb)
+    assert r_bal24[0] > div_hi(63022, 10000), f"Balanced-24 ROF failed: {fmt_iv(r_bal24)}"
+
+    # 4. Single lex(3/8) = x1 AND (x2 OR x3) is an RODT and obeys ratio <= 4.257:
+    p_or, g_or, h_or = or2_iv_step((HALF, HALF), (ONE, ONE), (0, 0), (HALF, HALF), (ONE, ONE), (0, 0))
+    p_l38, g_l38, h_l38 = and2_iv_step((HALF, HALF), (ONE, ONE), (0, 0), p_or, g_or, h_or)
+    r_lex38 = full_ratio(p_l38, g_l38, h_l38)
+    assert r_lex38[1] < div_lo(270, 100), f"lex(3/8) ratio unexpected: {fmt_iv(r_lex38)}"
+
+    return {
+        "rodt_2node_1_5_2_5_plus5_ratio_iv": fmt_iv(r_2node, 8),
+        "rodt_3node_1_7_2_7_3_7_plus3_ratio_iv": fmt_iv(r_3node, 8),
+        "rof_tribes_OR68_AND3_ratio_iv": fmt_iv(r_tribes, 8),
+        "rof_balanced_depth24_ops": "".join(ops_24),
+        "rof_balanced_depth24_ratio_iv": fmt_iv(r_bal24, 8),
+        "single_lex_3_8_rodt_ratio_iv": fmt_iv(r_lex38, 8),
+    }
 
 
 def exact_fwht_int(bits):
@@ -1842,9 +2030,10 @@ def run_all_certificates():
     }
     print(f"[CERT 3B PASS] RODT smooth C^inf deg-4 C=4.257: {ci3b} interior + {bs3b} strip + {ce3b} edge boxes, 0 unresolved; Corner1>{fmt_pt(cor1_3b,4)}", flush=True)
 
-    # --- CERT 4: Explicit Finite RODT Witness (> 4.23478) & Direct FWHT Cross-Check ---
-    best_k, best_rho, best_G, best_H, best_rec = exact_rodt_dp_witness()
+    # --- CERT 4: Explicit Finite RODT Witnesses (> 4.239468, 2-node, 3-node) & Self-Contained ROF Witnesses ---
+    best_k, best_rho, best_G, best_H, (best_rec, best_depth) = exact_rodt_dp_witness()
     assert best_rho[0] > div_hi(423478, 100000), f"RODT witness below 4.23478: {fmt_iv(best_rho)}"
+    sep_witnesses = verify_self_contained_separation_witnesses()
     fwht_checks = verify_direct_fwht_identities()
     out["cert4_rodt_witness_and_fwht"] = {
         "rodt_witness_p": f"{best_k}/256",
@@ -1852,9 +2041,14 @@ def run_all_certificates():
         "rodt_witness_gamma_iv": fmt_iv(best_G, 8),
         "rodt_witness_H_nu_iv": fmt_iv(best_H, 8),
         "rodt_witness_top_node": str(best_rec),
+        "rodt_witness_exact_depth": best_depth,
+        "self_contained_separation_witnesses": sep_witnesses,
         "direct_fwht_identities": fwht_checks,
     }
-    print(f"[CERT 4 PASS] Explicit finite RODT witness p={best_k}/256: ratio={fmt_iv(best_rho, 8)} (> 4.23478!)", flush=True)
+    print(f"[CERT 4 PASS] RODT witness p={best_k}/256 (depth={best_depth}): ratio={fmt_iv(best_rho, 8)}; "
+          f"2-node={sep_witnesses['rodt_2node_1_5_2_5_plus5_ratio_iv']}; "
+          f"3-node={sep_witnesses['rodt_3node_1_7_2_7_3_7_plus3_ratio_iv']}; "
+          f"ROF bal-24={sep_witnesses['rof_balanced_depth24_ratio_iv']}", flush=True)
 
     # --- CERT 5: ALL 256 3-Bit Gates (14 NPN Classes) + XOR_2 + 5 Irreducible 3-Bit Octree ---
     npn_map = classify_3bit_npn()

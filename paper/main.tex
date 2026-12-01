@@ -46,16 +46,16 @@
 \begin{abstract}
 The thirty-year-old Fourier Entropy--Influence (FEI) Conjecture of Friedgut and Kalai (1996) asserts that $H[\widehat{f}^2] \le C \cdot I[f]$ for every Boolean function $f:\{0,1\}^n \to \{-1,1\}$ and a universal constant $C$. Despite landmark proofs for read-once decision trees ($\RODT$, O'Donnell--Wright--Zhou 2011: $C \le 12.04$; Wan--Wright--Wu 2014: $C \le 9.0$) and read-once formulas ($\ROF$ over $\{\mathrm{AND}_2,\mathrm{OR}_2,\mathrm{NOT}\}$, O'Donnell--Tan 2013; Shmalo Nov.\ 2026: coordinate-splitting constant $5+\ln 4$ nats $\approx 9.2135$ bits), large gaps remained against Rani Hod's (2017) nine-year-old read-once lower bound $C_{\ROF}^* > 6.454784$ and the elementary $\mathrm{AND}_k$ lower bound $C_{\RODT}^* \ge 4$.
 
-We introduce a unified \emph{Bellman--Lyapunov potential method} on the bias parameter $p = \Prb[F=1] \in (0,1)$ that collapses arbitrary heterogeneous read-once composition trees into a single low-dimensional functional inequality. Combining closed-form elementary potentials $W(p) = w_0 + a\bigl(\frac{h_2(p)}{4p(1-p)}-1\bigr) + v(1-v)P(v)$ ($v=4p(1-p)$), hand-verifiable analytic corner theorems on boundary strips, an AST-pure zero-float 64-bit outward-rounded exact integer interval certifier on compact interiors, and a standalone Lean 4.36.0 formalization (20 theorems, zero \texttt{sorry}, zero \texttt{Classical.choice}), we establish five main results:
+We introduce a unified \emph{Bellman--Lyapunov potential method} on the bias parameter $p = \Prb[F=1] \in (0,1)$ that collapses arbitrary heterogeneous read-once composition trees into a single low-dimensional functional inequality. Combining closed-form elementary potentials $W(p) = w_0 + a\bigl(\frac{h_2(p)}{4p(1-p)}-1\bigr) + v(1-v)P(v)$ ($v=4p(1-p)$), hand-verifiable non-asymptotic corner and tail bounds, a self-contained AST-pure zero-float 64-bit outward-rounded exact integer interval certifier covering $100\%$ of $(0,1)^2$ and $[0,1]^2$, and a standalone Lean 4.36.0 formalization of the algebraic, structural, and combinatorial core (21 theorems, zero \texttt{sorry}, zero \texttt{Classical.choice}), we establish five main results:
 \begin{enumerate}
-  \item \textbf{Near-sharp read-once formula bounds (190$\times$ gap collapse):} The two-term elementary potential $W_0(p) = \frac{809}{125} + \frac{814}{125}\bigl(\frac{h_2(p)}{4p(1-p)}-1\bigr)$ proves $H[\widehat{F}^2] \le 6.472\,I[F]$ for every read-once formula $F$ over $\{\mathrm{AND}_2,\mathrm{OR}_2,\mathrm{NOT}\}$; a $C^\infty$ four-term polynomial refinement certifies $C_{\ROF}^* \le \frac{6469}{1000} = 6.469$, pinning $6.454784 < C_{\ROF}^* \le 6.469$ (within $0.22\%$ of Hod's lower bound).
-  \item \textbf{Sharp read-once decision tree bounds and first strict class separation:} Our $\RODT$ Lyapunov potentials slash the 12-year Wan--Wright--Wu constant from $9.0$ to $C_{\RODT}^* \le \frac{2139}{500} = 4.278$ (two-term) and $C_{\RODT}^* \le \frac{4257}{1000} = 4.257$ ($C^\infty$ degree-4), while an explicit finite dyadic $\RODT$ witness at $p = 4/256$ certifies $H[\widehat{T}^2]/I[T] > 4.239468$. Together these establish the first rigorous strict separation
+  \item \textbf{Near-sharp read-once formula bounds (190$\times$ gap reduction):} The two-term elementary potential $W_0(p) = \frac{809}{125} + \frac{814}{125}\bigl(\frac{h_2(p)}{4p(1-p)}-1\bigr)$ proves $H[\widehat{F}^2] \le 6.472\,I[F]$ for every read-once formula $F$ over $\{\mathrm{AND}_2,\mathrm{OR}_2,\mathrm{NOT}\}$; a $C^\infty$ four-term polynomial refinement certifies $C_{\ROF}^* \le \frac{6469}{1000} = 6.469$, pinning $6.454784 < C_{\ROF}^* \le 6.469$ (within $0.22\%$ of Hod's lower bound).
+  \item \textbf{Sharp read-once decision tree bounds and first strict class separation:} Our $\RODT$ Lyapunov potentials reduce the 12-year Wan--Wright--Wu constant from $9.0$ to $C_{\RODT}^* \le \frac{2139}{500} = 4.278$ (two-term) and $C_{\RODT}^* \le \frac{4257}{1000} = 4.257$ ($C^\infty$ degree-4), while explicit finite $\RODT$ witnesses (including a hand-checkable 2-node exact-integer recurrence achieving $4.159296 > 4$, a 3-node recurrence achieving $4.231942$, and a depth-$\le 37$ dyadic witness at $p = 4/256$ achieving $4.23946887$) beat the $\mathrm{AND}_k$ limit $4.0$. Paired with explicit self-contained $\{\mathrm{AND}_2,\mathrm{OR}_2\}$ read-once formulas (ratio $6.302233$) and Hod's read-once construction ($6.454784$), these establish the first rigorous strict separation
   \[
-    4.239468 < C_{\RODT}^* \le 4.257 \;<\; 6.454784 < C_{\ROF}^* \le 6.469 \qquad (>2.19\text{ bits gap}).
+    4.239468 < C_{\RODT}^* \le 4.257 \;<\; 6.302233 < 6.454784 < C_{\ROF}^* \le 6.469 \qquad (>2.19\text{ bits gap}).
   \]
-  \item \textbf{Subtractive balanced FEI and heterogeneous product-measure FEI:} Every balanced read-once formula obeys the strictly stronger subtractive bound $H[\widehat{F}^2] \le 6.469\,(I[F]-1)$, and under any heterogeneous product measure $\mu_{\mathbf{p}} = \bigotimes_{i=1}^n \mathrm{Bern}(p_i)$, every read-once formula satisfies $H^{(\mathbf{p})}[\widehat{F}^2] \le \sum_{i=1}^n W(p_i)\Inf_i^{(\mathbf{p})}[F]$ with exact $\Theta(\log_2(1/p_i))$ bias scaling.
-  \item \textbf{Exact Golden-Ratio bottleneck:} Every valid read-once Lyapunov potential must satisfy $W(\phi) \ge \frac{H_c(\phi,\phi)}{\sqrt{5}-2} = 6.57595379\ldots$ at $\phi = (\sqrt{5}-1)/2$, explaining structurally why $W_0$ pinches at $(\phi,\phi)$ and why the Takagi-fractal leaf penalty reduces the uniform-measure constant to $\approx 6.455$.
-  \item \textbf{All 256 three-bit gates via 14-class NPN symmetry:} Full NPN invariance partitions all 256 three-bit Boolean functions into 14 classes (5 trivial/$\mathrm{AND}_2$-reducible, 4 reduced to $\mathrm{XOR}_2$, and 5 irreducible classes: $\mathrm{EXACT}_1$, $\mathrm{MAJ}_3$, $\mathrm{EQAND}$, class~25, and $\mathrm{MUX}$). At $C = 6.50$ ($a = 6.90$), $\mathrm{XOR}_2$ is certified over $[\frac{1}{64},\frac{63}{64}]^2$ and all 5 irreducible three-bit gates are certified by exact integer interval octrees on $[\frac{1}{8},\frac{7}{8}]^3$.
+  \item \textbf{Subtractive balanced FEI and heterogeneous product-measure FEI:} Every balanced read-once formula obeys the strictly stronger subtractive bound $H[\widehat{F}^2] \le 6.469\,(I[F]-1)$, and under any heterogeneous product measure $\mu_{\mathbf{p}} = \bigotimes_{i=1}^n \mathrm{Bern}(p_i)$, every read-once formula satisfies $H^{(\mathbf{p})}[\widehat{F}^2] \le \sum_{i=1}^n W(p_i)\Inf_i^{(\mathbf{p})}[F]$ with logarithmic $O(\log_2(1/p_i))$ bias scaling (matching the single-gate $\Omega(\log_2(1/p_i))$ lower bound for biased $\mathrm{AND}_k$).
+  \item \textbf{Exact Golden-Ratio bottleneck:} Every valid read-once Lyapunov potential must satisfy $W(\phi) \ge \frac{H_c(\phi,\phi)}{\sqrt{5}-2} = 6.57595379\ldots$ at $\phi = (\sqrt{5}-1)/2$, explaining structurally why $W_0$ pinches at $(\phi,\phi)$ and why the Harper--Takagi leaf penalty reduces the uniform-measure constant to $\approx 6.455$.
+  \item \textbf{14-class NPN partition and compact-interior certification for 3-bit gates:} Full NPN invariance partitions all 256 three-bit Boolean functions into 14 classes (5 trivial/$\mathrm{AND}_2$-reducible proved globally on $(0,1)^3$, 4 reduced to $\mathrm{XOR}_2$ certified on $[\frac{1}{64},\frac{63}{64}]^2$, and 5 irreducible classes---$\mathrm{EXACT}_1$, $\mathrm{MAJ}_3$, $\mathrm{EQAND}$, class~25, and $\mathrm{MUX}$---certified on the compact interior $[\frac{1}{8},\frac{7}{8}]^3$ at $C = 6.50, a = 6.90$ via a division-free multilinear octree identity; boundary strips outside $[\frac{1}{8},\frac{7}{8}]^3$ are explicitly scoped as future work).
 \end{enumerate}
 \end{abstract}
 
@@ -79,7 +79,7 @@ Despite intense study (see~\cite{odonnell2014analysis,chakraborty2016fei,kelman2
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{../figures/fig1_fei_landscape_and_separation.png}
-  \caption{\textbf{(a)} Dramatic collapse of the published FEI constant gaps across Read-Once Decision Trees ($\RODT$), Read-Once Formulas ($\ROF$), and arbitrary 3-bit gate formulas, revealing a rigorous $>2.19$-bit separation between $C_{\RODT}^*$ and $C_{\ROF}^*$. \textbf{(b)} Certified Lyapunov potentials $W_0(p)$ ($C=6.472$), $W_{\mathrm{poly}}(p)$ ($C=6.469$), and $W_{\mathrm{DT}}(p)$ ($C=4.257$) sitting strictly above the boundary floor $h_2(4p(1-p))/(4p(1-p))$ and tangent near the golden-ratio floor $W(\phi) \ge 6.57595$ at $\phi=(\sqrt{5}-1)/2$.}
+  \caption{\textbf{(a)} Substantial reduction of the published FEI constant gaps across the two globally certified classes---Read-Once Decision Trees ($\RODT$) and Read-Once Formulas ($\ROF$)---revealing a rigorous $>2.19$-bit strict separation between $C_{\RODT}^*$ and $C_{\ROF}^*$. \textbf{(b)} Certified Lyapunov potentials $W_0(p)$ ($C=6.472$), $W_{\mathrm{poly}}(p)$ ($C=6.469$), and $W_{\mathrm{DT}}(p)$ ($C=4.257$) sitting strictly above the boundary floor $h_2(4p(1-p))/(4p(1-p))$ and tangent near the golden-ratio floor $W(\phi) \ge 6.57595$ at $\phi=(\sqrt{5}-1)/2$.}
   \label{fig:landscape}
 \end{figure}
 
@@ -97,7 +97,7 @@ To maintain complete mathematical transparency, we separate our verification int
 \begin{enumerate}
   \item \textbf{Analytical proofs (Sections~\ref{sec:framework}--\ref{sec:3bit}):} All structural induction meta-theorems, biased Fourier composition identities, exact monotonicity of $g(p) = h_2(p)/(4p(1-p))$, the exact global $\psi$-singularity cancellation identity for $\mathrm{AND}_2$, analytical derivatives of conditional gate entropies, exact golden-ratio bottleneck lower bound, and \emph{non-asymptotic, zero-$O(\cdot)$} closed-form corner/tail inequalities covering all corners and boundary tails of $(0,1)^2$ (for both $\ROF$ and $\RODT$) are proved analytically in closed form.
   \item \textbf{AST-pure zero-float exact integer interval arithmetic (\texttt{python/verify\_fei\_lyapunov.py}):} All compact interiors AND all connecting boundary strips (covering $100\%$ of $(0,1)^2$ for $\mathrm{AND}_2$ and $[0,1]^2$ for $\RODT$ with zero asymptotic gaps, plus $[\frac{1}{64},\frac{63}{64}]^2$ for $\mathrm{XOR}_2$ and $[\frac{1}{8},\frac{7}{8}]^3$ for the 5 irreducible 3-bit gates via our division-free multilinear $V_{\mathrm{out}}\Delta_g$ identity), the explicit finite $\RODT$ witness at $p=4/256$, and direct $2^n$ integer Walsh--Hadamard cross-checks run strictly in exact 64-bit outward-rounded integer dyadic intervals $[a/2^{64}, b/2^{64}]$ with zero floating-point literals, zero \texttt{float()} calls, and zero \texttt{math}/\texttt{numpy}/\texttt{scipy} imports.
-  \item \textbf{Standalone Lean 4.36.0 core (\texttt{lean/FEILyapunovCore.lean}):} 20 public theorems compiled with \texttt{lean -DwarningAsError=true} (\texttt{0 sorry}, \texttt{0 warnings}, \texttt{0 Classical.choice}) formally verify the structural induction steps ($\ROF$, $\RODT$, balanced subtractive FEI, product-measure FEI), exact biased Parseval and influence-expansion polynomial identities, $\Z[\sqrt{5}]$ golden-ratio algebra, corner parameter dominance inequalities, the strict separation chain, direct integer FWHT checks, and the exhaustive 256-function 3-bit NPN classification.
+  \item \textbf{Standalone Lean 4.36.0 algebraic/structural core (\texttt{lean/FEILyapunovCore.lean}):} 21 public theorems compiled with \texttt{lean -DwarningAsError=true} (\texttt{0 sorry}, \texttt{0 warnings}, \texttt{0 Classical.choice}, \texttt{0 Lean.ofReduceBool}) formally verify the discrete algebraic and structural steps---induction meta-steps ($\ROF$, $\RODT$, balanced subtractive FEI, product-measure FEI), exact biased Parseval and influence-expansion polynomial identities, $\Z[\sqrt{5}]$ golden-ratio algebra, exact integer solution of the 2-node $\RODT$ recurrence, corner parameter checks, direct integer FWHT checks, and the exhaustive 256-function 3-bit NPN classification. Real transcendental inequalities ($\log_2$, $h_2$, $\Delta_G > 0$) are NOT formalized in Lean 4; they are proved by the analytic lemmas (Sections~\ref{sec:framework}--\ref{sec:and2_analytic}) together with the audited zero-float exact interval certifier (Section~\ref{sec:interval_method}).
 \end{enumerate}
 
 \section{Biased Composition Identities and Bellman--Lyapunov Induction}\label{sec:framework}
@@ -115,7 +115,7 @@ Let $h_2(u) := -u\log_2 u - (1-u)\log_2(1-u)$ denote binary entropy.
   \begin{equation}\label{eq:full_entropy}
     H^{(\mathbf{p})}[\widehat{\widetilde{F}}^2] \;=\; h_2(V_F) + V_F\,H_\nu(F) \;=\; V_F\left(\frac{h_2(V_F)}{V_F} + H_\nu(F)\right).
   \end{equation}
-  \item[(b)] \textbf{Heterogeneous gate composition:} Let $G:\{0,1\}^d \to \{0,1\}$ be any $d$-ary gate, and let $F_1,\dots,F_d$ be non-constant functions on pairwise disjoint variable blocks with acceptance probabilities $p_1,\dots,p_d \in (0,1)$. Let $F = G(F_1,\dots,F_d)$, and let $H_c^{(p_1,\dots,p_d)}[G]$ and $\beta_j = \beta_j(G; p_1,\dots,p_d)$ denote the conditional entropy and normalized coordinate influences of $G$ under $\bigotimes_{j=1}^d \mathrm{Bern}(p_j)$. Then
+  \item[(b)] \textbf{Heterogeneous gate composition:} Let $G:\{0,1\}^d \to \{0,1\}$ be any non-constant $d$-ary gate, and let $F_1,\dots,F_d$ be non-constant functions on pairwise disjoint variable blocks with acceptance probabilities $p_1,\dots,p_d \in (0,1)$. Let $F = G(F_1,\dots,F_d)$ (so $V_F = 4p_F(1-p_F) > 0$ since $p_j \in (0,1)$ and $G$ is non-constant), and let $H_c^{(p_1,\dots,p_d)}[G]$ and $\beta_j = \beta_j(G; p_1,\dots,p_d)$ denote the conditional entropy and normalized coordinate influences of $G$ under $\bigotimes_{j=1}^d \mathrm{Bern}(p_j)$. Then
   \begin{equation}\label{eq:comp_laws}
     H_\nu(F) \;=\; H_c^{(p_1,\dots,p_d)}[G] + \sum_{j=1}^d \beta_j\,H_\nu(F_j), \qquad
     \gamma(F) \;=\; \sum_{j=1}^d \beta_j\,\gamma(F_j),
@@ -128,7 +128,7 @@ For (a), writing $\widehat{\widetilde{F}}_{\mathbf{p}}(S)^2 = V_F \nu_F(S)$ for 
 \[
   H^{(\mathbf{p})}[\widehat{\widetilde{F}}^2] = -(1-V_F)\log_2(1-V_F) - \sum_{S\neq\emptyset} V_F \nu_F(S)\bigl(\log_2 V_F + \log_2 \nu_F(S)\bigr) = h_2(V_F) + V_F H_\nu(F).
 \]
-For (b), because $F_1,\dots,F_d$ depend on disjoint variable blocks, substituting the zero-mean unit-variance variables $\phi_{p_j}(F_j) = V_{F_j}^{-1/2}\sum_{S_j \neq \emptyset}\widehat{\widetilde{F}_j}(S_j)\phi_{\mathbf{p}}(S_j)$ into the product-basis expansion $\widetilde{G} = (1-2p_F) + V_F^{1/2}\sum_{T \neq \emptyset} \alpha_T \prod_{j\in T} \phi_{p_j}(F_j)$ (with $\alpha_T^2 = \nu_G(T)$) yields mutually orthogonal blocks indexed by nonempty $T \subseteq [d]$. Within each block $T$, the squared Fourier weights form the product distribution $\alpha_T^2 \prod_{j\in T} \nu_{F_j}(S_j)$ with total mass $\alpha_T^2$, conditional entropy $\log_2(1/\alpha_T^2) + \sum_{j \in T} H_\nu(F_j)$, and mean degree $\sum_{j \in T} \gamma(F_j)$. Summing over $T \neq \emptyset$ and swapping sums using $\sum_{T \ni j}\alpha_T^2 = \beta_j$ yields \eqref{eq:comp_laws}.
+For (b), because $F_1,\dots,F_d$ depend on disjoint variable blocks and $\widetilde{F}_j = 1 - 2F_j$, substituting the zero-mean unit-variance variables $\phi_{p_j}(F_j) = (F_j - p_j)/\sqrt{p_j(1-p_j)} = -V_{F_j}^{-1/2}\sum_{S_j \neq \emptyset}\widehat{\widetilde{F}_j}(S_j)\phi_{\mathbf{p}}(S_j)$ into the product-basis expansion $\widetilde{G} = (1-2p_F) + V_F^{1/2}\sum_{T \neq \emptyset} \alpha_T \prod_{j\in T} \phi_{p_j}(F_j)$ (with $\alpha_T^2 = \nu_G(T)$) yields mutually orthogonal blocks indexed by nonempty $T \subseteq [d]$. Within each block $T$, the squared Fourier weights form the product distribution $\alpha_T^2 \prod_{j\in T} \nu_{F_j}(S_j)$ with total mass $\alpha_T^2$, conditional entropy $\log_2(1/\alpha_T^2) + \sum_{j \in T} H_\nu(F_j)$, and mean degree $\sum_{j \in T} \gamma(F_j)$. Summing over $T \neq \emptyset$ and swapping sums using $\sum_{T \ni j}\alpha_T^2 = \beta_j$ yields \eqref{eq:comp_laws}.
 \end{proof}
 
 \begin{lemma}[Strict monotonicity of the canonical entropy kernel $g(p)$]\label{lem:g_mono}
@@ -229,25 +229,74 @@ Let $W(p) = w_0 + a(g(p)-1) + r(p)$ with $r(p) = v(1-v)P(v)$, $a > 4$, and $a \g
   \[
     W(p) - \frac{h_2(4p(1-p))}{4p(1-p)} \;\ge\; \left(\frac{a}{4}-1\right)\log_2\frac{1}{\delta} + (w_0 - a) + 2 + \frac{a/4 - 1}{\ln 2} - \frac{\delta}{(1-\delta)\ln 2} - M_r(\delta).
   \]
-  \item[(b)] \textbf{$\mathrm{AND}_2$ Corner A ($0 < q_2 \le q_1 \le \delta_1$, $w_0 = C$):} Setting $u_{\max} := (2-\delta_1)^{-1}$, Lemma~\ref{lem:psi_cancel} together with $\frac{D}{1-D} - \frac{q_1^2}{D(1-q_1)} \le \beta_2 \frac{D+q_1}{1-D} \le \beta_2 \frac{3q_1}{1-2\delta_1}$ and $\eta(1-\beta_2) \le \eta(\beta_1) + \frac{w_{11}}{\ln 2}$ gives, uniformly on $0 < q_2 \le q_1 \le \delta_1$,
+  \item[(b)] \textbf{$\mathrm{AND}_2$ Corner A ($0 < q_2 \le q_1 \le \delta_1 \le \frac{1}{2e}$, $w_0 = C$):} Because $D = q_1 + q_2 - q_1 q_2 \le 2\delta_1 \le 1/e$, we have $\log_2(1/D) \ge 1/\ln 2$ (absorbing the $-w_{11}/\ln 2$ term from $\eta(1-\beta_2) \le \eta(\beta_1) + w_{11}/\ln 2$), $q_1\log_2(1/q_1)$ is increasing on $(0,\delta_1]$, and by the Mean Value Theorem on $[1 - 2\delta_1, 1]$, $|r(1-q_1) - r(1-D)| \le (D - q_1)L_r(2\delta_1) \le 2\delta_1\beta_2 L_r(2\delta_1)$. Setting $u_{\max} := (2-\delta_1)^{-1}$, Lemma~\ref{lem:psi_cancel} and $\frac{D}{1-D} - \frac{q_1^2}{D(1-q_1)} \le \beta_2 \frac{D+q_1}{1-D} \le \beta_2 \frac{3q_1}{1-2\delta_1}$ give, uniformly on $0 < q_2 \le q_1 \le \delta_1$,
   \begin{align*}
     \frac{\Delta_{\mathrm{AND}_2}(1-q_1, 1-q_2)}{\beta_2} \;\ge\;& \left(\frac{a}{4}-1\right)\frac{h_2(u_{\max})}{u_{\max}} - h_2(\delta_1) - \frac{a}{4}\frac{3\delta_1}{1-2\delta_1}\log_2\frac{1}{\delta_1} \\
-    &- (a-C)\delta_1 - \bigl((1+\delta_1)M_r(\delta_1) + 2\delta_1 L_r(\delta_1)\bigr).
+    &- (a-C)\delta_1 - \bigl((1+\delta_1)M_r(\delta_1) + 2\delta_1 L_r(2\delta_1)\bigr).
   \end{align*}
-  At $\delta_1 = 2^{-6}$, this explicit lower bound exceeds $+0.6567$ for $W_0$ and $+0.7361$ for $W_{\mathrm{poly}}$.
+  At $\delta_1 = 2^{-6} < \frac{1}{2e}$, this explicit lower bound exceeds $+0.6567$ for $W_0$ and $+0.7041$ for $W_{\mathrm{poly}}$.
   \item[(c)] \textbf{$\mathrm{AND}_2$ Top Tail ($q_1 \in [\delta_1,1]$, $0 < q_2 \le \delta_2$, $w_0 = C$):} Since $\psi$ is strictly increasing and $(1-\beta_1)\psi(p_1) = \beta_2\log_2(1/q_1)$, Lemma~\ref{lem:psi_cancel} and $(1-\beta_2)\log_2\frac{1}{1-\beta_2} \le \frac{\beta_2}{\ln 2}$ yield for every $(q_1,q_2) \in [\delta_1,1]\times(0,\delta_2]$ (with $\xi \in [p_1(1-\delta_2), p_1]$ by the Mean Value Theorem),
   \begin{align*}
     \frac{\Delta_{\mathrm{AND}_2}(1-q_1, 1-q_2)}{\beta_2} \;\ge\;& \left(\frac{a}{4}-1\right)\log_2\frac{1}{\delta_2} - \frac{a}{4}\log_2\frac{1}{q_1} + \log_2\frac{1}{q_1+\delta_2} - \frac{1}{\ln 2} \\
     &- h_2(q_1) - (a-C)q_1 - p_1 r(p_1) + r(1-q_2) + p_1 D\,r'(\xi).
   \end{align*}
   At $\delta_1 = 2^{-6}, \delta_2 = 2^{-12}$, exact 64-slice 1D interval evaluation certifies this bound $> +1.1246$ for $W_0$ and $> +3.2539$ for $W_{\mathrm{poly}}$.
-  \item[(d)] \textbf{$\RODT$ Corner 1 ($0 \le p_1 \le p_2 \le \delta_0$):} Putting $s = p_1+p_2$, $t = p_1/s \in [0,\tfrac{1}{2}]$, $w_{\max} := \frac{\delta_0}{1-\delta_0}$, and $\epsilon := \frac{w_{\max}}{4}$, exact log cancellation $\beta_1\frac{\log_2(1/p_1)}{4(1-p_1)} + \beta_2\frac{\log_2(1/p_2)}{4(1-p_2)} - \frac{\log_2(1/p_{\mathrm{out}})}{4(1-p_{\mathrm{out}})} = \frac{h_2(t)-1}{4(1-p_{\mathrm{out}})}$ and subadditivity of $h_2$ on $[0,\tfrac{1}{2}]$ yield, uniformly on $0 \le p_1 \le p_2 \le \delta_0$,
+  \item[(d)] \textbf{$\RODT$ Corner 1 ($0 \le p_1 \le p_2 \le \delta_0 \le \frac{1}{10}$):} Putting $s = p_1+p_2$, $t = p_1/s \in [0,\tfrac{1}{2}]$, $w_{\max} := \frac{\delta_0}{1-\delta_0} \le \frac{1}{9}$, and $\epsilon := \frac{w_{\max}}{4}$, exact log cancellation $\beta_1\frac{\log_2(1/p_1)}{4(1-p_1)} + \beta_2\frac{\log_2(1/p_2)}{4(1-p_2)} - \frac{\log_2(1/p_{\mathrm{out}})}{4(1-p_{\mathrm{out}})} = \frac{h_2(t)-1}{4(1-p_{\mathrm{out}})}$, the bound $0 \le \tilde{t} - t \le \epsilon$, and subadditivity $h_2(\tilde{t}) \le h_2(t) + h_2(\epsilon)$ on $[0,\tfrac{1}{2}]$ yield, uniformly on $0 \le p_1 \le p_2 \le \delta_0$,
   \[
     \Delta_{\RODT}(p_1,p_2) \;\ge\; \left(\frac{C}{2} - \frac{a}{4} - 1\right) - \frac{a}{4}w_{\max}\!\left(1+\frac{2}{\ln 2}\right) - h_2(w_{\max}) - h_2(\epsilon) - 8\delta_0 M_P(\delta_0).
   \]
-  At $\delta_0 = 2^{-10}$, this explicit lower bound exceeds $+0.1006$ for $W_{\mathrm{DT},0}$ ($C=4.278$) and $+0.0596$ for $W_{\mathrm{DT}}$ ($C=4.257$).
+  At $\delta_0 = 2^{-10} < \frac{1}{10}$, this explicit lower bound exceeds $+0.1006$ for $W_{\mathrm{DT},0}$ ($C=4.278$) and $+0.0596$ for $W_{\mathrm{DT}}$ ($C=4.257$).
 \end{enumerate}
 \end{proposition}
+
+\section{Exact 64-Bit Outward-Rounded Dyadic Interval Methodology}\label{sec:interval_method}
+
+To make our computer-assisted interior and boundary-strip certifications completely auditable from the manuscript alone, we specify every primitive, transcendental enclosure, derivative bound, and geometric domain partition used in \texttt{python/verify\_fei\_lyapunov.py}.
+
+\paragraph{1. AST-pure zero-float dyadic arithmetic.}
+Every real number $x$ is enclosed in an integer dyadic interval $[x_{\mathrm{lo}}/2^{64},\, x_{\mathrm{hi}}/2^{64}]$ with $x_{\mathrm{lo}}, x_{\mathrm{hi}} \in \Z$ ($S := 2^{64}$). Basic operations use exact Python arbitrary-precision integer arithmetic with strict outward rounding:
+\[
+  \mathrm{mul\_lo}(a,b) = \lfloor ab / S \rfloor, \quad \mathrm{mul\_hi}(a,b) = \lceil ab / S \rceil, \quad
+  \mathrm{div\_lo}(a,b) = \lfloor aS / b \rfloor, \quad \mathrm{div\_hi}(a,b) = \lceil aS / b \rceil,
+\]
+and $\mathrm{sqrt\_lo}(a) = \lfloor\sqrt{aS}\rfloor$, $\mathrm{sqrt\_hi}(a) = \lceil\sqrt{aS}\rceil$ via exact integer square root (\texttt{math} is never imported; \texttt{ast\_purity\_audit} verifies $0$ float literals, $0$ \texttt{float()} calls, and $0$ banned imports).
+
+\paragraph{2. Exact transcendental enclosures ($\ln 2$, $\log_2$, $h_2$, $\eta$, $g$, $g'$, $\psi$).}
+\begin{itemize}
+  \item \textbf{Constants $\ln 2$ and $e$:} Using $\ln 2 = 2\sum_{k=0}^{\infty} \frac{1}{(2k+1)9^k \cdot 3}$, truncating at $k=30$ yields a strictly positive remainder bounded above by $\frac{2}{63 \cdot 3 \cdot 9^{30}} \cdot \frac{9}{8} < 2^{-96}$, enclosing $\ln 2$ to $64$-bit precision ($[\mathrm{LN2\_LO}, \mathrm{LN2\_HI}]$). Similarly, $e = \sum_{k=0}^{24} \frac{1}{k!} + R_{24}$ with $0 < R_{24} < \frac{2}{25!}$.
+  \item \textbf{Natural and binary logarithm:} For any $x > 0$, exact binary shifting writes $x = 2^k m$ with $m \in [\tfrac{3}{4}, \tfrac{3}{2}]$, so $u := m - 1 \in [-\tfrac{1}{4}, \tfrac{1}{2}]$. Setting $t := \frac{u}{2+u} = \frac{m-1}{m+1} \in [-\tfrac{1}{7}, \tfrac{1}{5}]$, we evaluate $\ln m = 2\sum_{j=0}^{24} \frac{t^{2j+1}}{2j+1} + R$ with exact tail bound $|R| \le \frac{2|t|^{51}}{51(1-t^2)} < 2^{-115}$, and then $\log_2(x) = k + (\ln m)/\ln 2$ with outward-rounded interval division.
+  \item \textbf{Monotone/unimodal envelopes:} Since $\eta(u) = -u\log_2 u$ increases on $[0, 1/e]$ and decreases on $[1/e, 1]$ with maximum $\frac{1}{e\ln 2}$, $\eta([a,b])$ is enclosed strictly from endpoints and (if $1/e \in [a,b]$) the upper constant $\eta_{\max}$. Similarly $h_2([a,b])$ uses symmetry around $\tfrac{1}{2}$, $g([a,b])$ uses Lemma~\ref{lem:g_mono} (strictly decreasing on $(0,\tfrac{1}{2}]$), $g'([a,b])$ uses \eqref{eq:g_deriv}, and $\psi(x) = -\log_2(1-x)/x$ (strictly increasing on $[0,1)$) uses $\psi(0) = 1/\ln 2$ and the exact sandwich $(1+x/2)/\ln 2 \le \psi(x) \le 1/((1-x)\ln 2)$ for $x \le 2^{-12}$.
+\end{itemize}
+
+\paragraph{3. First-order centered mean-value enclosures and smooth-$F$ edge reduction.}
+On any box $B = [a_1,b_1]\times[a_2,b_2]$ with midpoint $m = (m_1,m_2)$ and half-widths $r_j = (b_j-a_j)/2$, the Mean Value Theorem gives
+\[
+  \inf_{B} \Delta \;\ge\; \Delta_{\mathrm{lo}}(m_1, m_2) - r_1 \max_{B}\bigl|\partial_1 \Delta\bigr| - r_2 \max_{B}\bigl|\partial_2 \Delta\bigr|.
+\]
+For $\mathrm{AND}_2$, $\partial_j \Delta_{\mathrm{AND}_2}$ is enclosed directly via Lemma~\ref{lem:and2_grad} and $W'(p) = a g'(p) + 4(1-2p)\frac{d}{dv}[v(1-v)P(v)]$. For $\RODT$, setting $V = 4p_{\mathrm{out}}(1-p_{\mathrm{out}})$ and $\partial_j V = 2(1-2p_{\mathrm{out}})$, the quotient rule gives exact interval enclosures for
+\[
+  \partial_1 w_0 = \frac{-2(p_2-p_1)V - (p_2-p_1)^2 \partial_1 V}{V^2}, \qquad
+  \partial_2 w_0 = \frac{2(p_2-p_1)V - (p_2-p_1)^2 \partial_2 V}{V^2},
+\]
+$\partial_1 w_{1a} = \frac{(1-2p_1)V - p_1(1-p_1)\partial_1 V}{V^2}$, $\partial_1 w_{2a} = \frac{-p_2(1-p_2)\partial_1 V}{V^2}$, and symmetrically for $\partial_2$, yielding $\partial_j \Delta_{\RODT}$ (verified independently against exact finite differences in \texttt{test\_fei\_lyapunov.py}). Along the singular edge strip $p_1 \in [0, 2^{-11}]$, $p_2 \in [2^{-10}, 1-2^{-10}]$, multiplying $\Delta_{\RODT}$ by $V_{\mathrm{out}}$ and observing that for all $a > 4$ and $p_1 \in [0,\tfrac{1}{4}]$,
+\[
+  \frac{a}{2}h_2(p_1) - 2\eta\bigl(p_1(1-p_1)\bigr) \;\ge\; \left(\frac{a}{2}-2\right)p_1\log_2\frac{1}{p_1} + \frac{p_1}{\ln 2}\left(\frac{a}{2} - \left(\frac{a}{2}+2\right)p_1\right) \;\ge\; 0,
+\]
+gives $V_{\mathrm{out}}\Delta_{\RODT}(p_1,p_2) \ge F(p_1,p_2)$, where $F$ is $C^\infty$ down to $p_1 = 0$ and satisfies $F(0,p_2) = V_{\mathrm{out}}(0,p_2)\Delta_{\RODT}(0,p_2)$, allowing centered enclosure $F(p_1,p_2) \ge F(0,m_2) - r_2|\partial_2 F(0,\cdot)| - b_1|\partial_1 F|$ all the way to $p_1 = 0$.
+
+\paragraph{4. Complete gap-free domain partitions.}
+By symmetry $p_1 \le p_2$, $(0,1)^2$ for $\mathrm{AND}_2$ is partitioned with zero gaps into:
+(i) interior $[\frac{1}{64},\frac{63}{64}]^2$ (centered),
+(ii) left strip $[0,\frac{1}{64}]\times[0,\frac{63}{64}]$ and top-left corner $[0,\frac{1}{64}]\times[\frac{63}{64},1-2^{-12}]$ (singularity-free $\psi$-cancellation boxes),
+(iii) top-middle strip $[\frac{1}{64},\frac{63}{64}]\times[\frac{63}{64},1-2^{-12}]$ (centered across 6 dyadic bands $k=6,\dots,11$),
+(iv) Corner~A $0 < q_2 \le q_1 \le 2^{-6}$ (Proposition~\ref{prop:corners}(b)), and
+(v) Top Tail $q_1 \in [2^{-6},1], 0 < q_2 \le 2^{-12}$ (Proposition~\ref{prop:corners}(c), 64-slice 1D intervals).
+Likewise, by symmetries $(p_1,p_2)\mapsto(p_2,p_1)$ and $(1-p_2,1-p_1)$, the fundamental $\RODT$ triangle $\{0 \le p_1 \le p_2 \le 1,\, p_1+p_2 \le 1\}$ is partitioned with zero gaps into:
+(i) Corner~1 $[0,2^{-10}]^2$ (Proposition~\ref{prop:corners}(d)),
+(ii) edge strip $[0,2^{-11}]\times[2^{-10},1-2^{-10}]$ (smooth-$F$ centered),
+(iii) connecting strip $[2^{-11},2^{-6}]\times[2^{-10},1-2^{-10}]$ (centered),
+(iv) interior $[2^{-6},1-2^{-6}]^2$ (centered), and
+(v) Corner~2 $[0,2^{-10}]\times[1-2^{-10},1]$ (single division-free box, $\Delta > 2.4$).
 
 \section{Closing the Read-Once Formula Gap}\label{sec:rof}
 
@@ -264,7 +313,7 @@ Every read-once formula $F$ over $\{\mathrm{AND}_2,\mathrm{OR}_2,\mathrm{NOT}\}$
   \[
     W_{\mathrm{poly}}(p) \;=\; \frac{6469}{1000} + \frac{7839}{1000}\left(\frac{h_2(p)}{v}-1\right) + v(1-v)\left(-\frac{2238}{1000} + \frac{2044}{1000}\,v\right),
   \]
-  $\Delta_{\mathrm{AND}_2}(p_1,p_2) > 0$ on ALL of $(0,1)^2$ ($8{,}947$ interior boxes + $4{,}200$ boundary-strip boxes, $0$ unresolved, Corner~A $>+0.7360$, Top Tail $>+3.2539$). Consequently, combining with Hod's~\cite{hod2017lexicographic} lower bound,
+  $\Delta_{\mathrm{AND}_2}(p_1,p_2) > 0$ on ALL of $(0,1)^2$ ($8{,}947$ interior boxes + $4{,}200$ boundary-strip boxes, $0$ unresolved, Corner~A $>+0.7041$, Top Tail $>+3.2539$). Consequently, combining with Hod's~\cite{hod2017lexicographic} read-once lower bound (see Section~\ref{sec:rodt} for membership verification and our self-contained $6.302233$ witness),
   \[
     6.454784 \;<\; C_{\ROF}^* \;\le\; \frac{6469}{1000} \;=\; 6.469 \qquad (\text{relative width } < 0.22\%).
   \]
@@ -272,13 +321,13 @@ Every read-once formula $F$ over $\{\mathrm{AND}_2,\mathrm{OR}_2,\mathrm{NOT}\}$
 \end{enumerate}
 \end{theorem}
 
-\begin{remark}[16-knot LP refinement down to $6.4562$]
-Solving the linear program $\min C$ over a 16-knot piecewise-linear-plus-entropy basis $W(p) = C + a(g(p)-1) + \sum_{k=1}^{16} c_k \mathrm{hat}_k(v)$ yields an exploratory LP optimum of $C_{\mathrm{LP}} \approx 6.4562$ (within $0.0015$ of Hod's $6.454784$). We state $6.469$ and $6.472$ as our headline rigorous theorems because $W_{\mathrm{poly}}$ and $W_0$ are $C^\infty$ smooth with small rational coefficients and certify completely with $0$ unresolved boxes in under $8$ seconds of exact zero-float integer arithmetic.
+\begin{remark}[Uncertified heuristic 16-knot LP exploration]
+As an uncertified numerical exploration (not a theorem), solving a linear program over a 16-knot piecewise-linear-plus-entropy basis gives a heuristic objective $C_{\mathrm{LP}} \approx 6.4562$. All rigorous upper bounds claimed in this paper are the $C^\infty$ rational potentials $W_0$ ($C=6.472$) and $W_{\mathrm{poly}}$ ($C=6.469$) certified with $0$ unresolved boxes in exact zero-float arithmetic.
 \end{remark}
 
 \section{Read-Once Decision Trees and Strict Class Separation}\label{sec:rodt}
 
-A read-once decision tree ($\RODT$) is a rooted binary tree whose leaves carry constants $\{0,1\}$ and whose internal nodes evaluate $T = \mathrm{MUX}(x_0, T_1, T_2)$ where $x_0 \sim \mathrm{Bern}(\tfrac{1}{2})$ and $T_1, T_2$ are $\RODT$s on disjoint variable sets with biases $p_1, p_2 \in [0,1]$. Setting $p_{\mathrm{out}} = \frac{p_1+p_2}{2}$ and $V_{\mathrm{out}} = (p_1+p_2)(2-p_1-p_2)$, direct expansion in the uniform basis gives (verified in Lean 4 as \texttt{mux\_half\_parseval}):
+A read-once decision tree ($\RODT$) is a rooted binary tree whose leaves carry constants $\{0,1\}$ and whose internal nodes evaluate $T = \mathrm{MUX}(x_0, T_1, T_2)$ where $x_0 \sim \mathrm{Bern}(\tfrac{1}{2})$ and $T_1, T_2$ are $\RODT$s on disjoint variable sets with biases $p_1, p_2 \in [0,1]$. Setting $p_{\mathrm{out}} = \frac{p_1+p_2}{2}$ and $V_{\mathrm{out}} = (p_1+p_2)(2-p_1-p_2)$, direct expansion in the uniform Walsh basis $\widetilde{T}(x_0,x_1,x_2) = \frac{1+\chi_0}{2}\widetilde{T}_1(x_1) + \frac{1-\chi_0}{2}\widetilde{T}_2(x_2)$ yields for every non-constant node (verified in Lean 4 as \texttt{mux\_half\_parseval}):
 \[
   w_0 = \frac{(p_2 - p_1)^2}{V_{\mathrm{out}}}, \qquad w_{1a} = \frac{p_1(1-p_1)}{V_{\mathrm{out}}}, \qquad w_{2a} = \frac{p_2(1-p_2)}{V_{\mathrm{out}}}, \qquad w_0 + 2w_{1a} + 2w_{2a} = 1,
 \]
@@ -288,11 +337,18 @@ A read-once decision tree ($\RODT$) is a rooted binary tree whose leaves carry c
 \[
   H_c^{(\mathrm{RODT})}(p_1,p_2) = \eta(w_0) + 2\eta(w_{1a}) + 2\eta(w_{2a}), \qquad \eta(u) := -u\log_2 u.
 \]
-Crucially, unlike general read-once formulas, the root query bit $x_0$ is ALWAYS uniform ($p_0 = \tfrac{1}{2}$, $\gamma(x_0) = 1$, $H_\nu(x_0) = 0$). Therefore the inductive potential $W_{\mathrm{DT}}(p)$ does \emph{not} need $W_{\mathrm{DT}}(\tfrac{1}{2}) = C$; it only requires $W_{\mathrm{DT}}(\tfrac{1}{2}) = w_0 \le C$ (base case) and
+\paragraph{Direct Fourier verification at constant leaves ($p_1 = 0$ or $p_2 = 1$).}
+When $T_1 \equiv 0$ is a constant leaf ($\widetilde{T}_1 \equiv 1$, $p_1 = 0$) and $T_2$ is non-constant ($p_2 \in (0,1)$), we do \emph{not} invoke Lemma~\ref{lem:comp}(b) on a constant child; instead, $\widetilde{T} = \frac{1+\chi_0}{2} + \frac{1-\chi_0}{2}\bigl((1-2p_2) + \sum_{S\neq\emptyset}\widehat{\widetilde{T}}_2(S)\chi_S\bigr)$ directly has non-constant Fourier coefficients $\widehat{\widetilde{T}}(\{0\}) = p_2$ and $\widehat{\widetilde{T}}(S) = -\widehat{\widetilde{T}}(S\cup\{0\}) = \frac{1}{2}\widehat{\widetilde{T}}_2(S)$ ($S \neq \emptyset$). Dividing squared weights by $V_{\mathrm{out}} = p_2(2-p_2)$ gives $w_0 = \frac{p_2}{2-p_2}$ (mass on $\{0\}$) and two equal copies of weight $w_{2a} = \frac{1-p_2}{2-p_2}$ (on $\{S\}$ and $\{S\cup\{0\}\}$), yielding the exact recurrence
+\[
+  H_\nu(T) = \eta(w_0) + 2\eta(w_{2a}) + 2w_{2a}H_\nu(T_2), \qquad \gamma(T) = (w_0 + w_{2a}) + 2w_{2a}\gamma(T_2),
+\]
+with $\beta_0 = \frac{1}{2-p_2}$, $\beta_2 = \frac{2(1-p_2)}{2-p_2}$, and $\partial_2 H_c = \frac{2}{(2-p_2)^2}\log_2\frac{1-p_2}{p_2}$ (and symmetrically at $p_2 = 1$). When both leaves are constants ($p_1=0, p_2=1$), $T = x_0$ is a single variable with $H_\nu = 0, \gamma = 1$, and $W_{\mathrm{DT}}(\tfrac{1}{2}) = w_0 \le C$ closes the base case.
+
+Crucially, because the root query bit $x_0$ is always uniform, the inductive potential $W_{\mathrm{DT}}(p)$ requires only $W_{\mathrm{DT}}(\tfrac{1}{2}) = w_0 \le C$ and
 \begin{equation}\label{eq:rodt_delta}
   \Delta_{\RODT}(p_1,p_2) \;:=\; \beta_0 C + \beta_1 W_{\mathrm{DT}}(p_1) + \beta_2 W_{\mathrm{DT}}(p_2) - W_{\mathrm{DT}}\!\left(\tfrac{p_1+p_2}{2}\right) - H_c^{(\mathrm{RODT})}(p_1,p_2) \;\ge\; 0
 \end{equation}
-for all $(p_1,p_2) \in [0,1]^2$ (with $\beta_1 W_{\mathrm{DT}}(0) \equiv 0$ and $\beta_2 W_{\mathrm{DT}}(1) \equiv 0$ at constant leaves), formally verified in Lean 4 as \texttt{rodt\_mux\_step\_induction}. Along the constant-leaf edge $p_1 = 0, p_2 \in (0,1)$, the expressions simplify cleanly to $w_0 = \frac{p_2}{2-p_2}$, $w_{2a} = \frac{1-p_2}{2-p_2}$, $\beta_0 = \frac{1}{2-p_2}$, $\beta_2 = \frac{2(1-p_2)}{2-p_2}$, and $\partial_2 H_c = \frac{2}{(2-p_2)^2}\log_2\frac{1-p_2}{p_2}$.
+for all $(p_1,p_2) \in (0,1)^2$, together with the constant-leaf edge inequality $\beta_0 C + \beta_2 W_{\mathrm{DT}}(p_2) - W_{\mathrm{DT}}(p_2/2) - (\eta(w_0)+2\eta(w_{2a})) \ge 0$ for $p_2 \in (0,1)$ (and symmetrically at $p_2 = 1$), formally verified in Lean 4 as \texttt{rodt\_mux\_step\_induction}.
 
 \begin{figure}[t]
   \centering
@@ -301,19 +357,24 @@ for all $(p_1,p_2) \in [0,1]^2$ (with $\beta_1 W_{\mathrm{DT}}(0) \equiv 0$ and 
   \label{fig:slacks}
 \end{figure}
 
-\begin{theorem}[Sharp $\RODT$ FEI Bounds, New Explicit Witness, and Strict Class Separation]\label{thm:rodt}
+\begin{theorem}[Sharp $\RODT$ FEI Bounds, Explicit Witnesses, and Strict Class Separation]\label{thm:rodt}
 Let $C_{\RODT}^* := \sup_{T \in \RODT} H[\widehat{\widetilde{T}}^2] / I[\widetilde{T}]$.
 \begin{enumerate}
-  \item[(a)] \textbf{Two-term $\RODT$ bound ($C \le \frac{2139}{500} = 4.278$):} With $W_{\mathrm{DT},0}(p) = \frac{1853}{1000} + \frac{102}{25}(g(p)-1)$ and $C = \frac{2139}{500}$, $\Delta_{\RODT} > 0$ is certified on ALL of $[0,1]^2$ with zero asymptotic gaps ($10{,}441$ interior boxes + $9{,}049$ smooth-$F$ boundary-strip boxes + $79$ edge intervals, $0$ unresolved; Corner~1 $>+0.1006$; global 1D floor $W_{\mathrm{DT},0}(p) > h_2(V)/V$ certified down to $2^{-18}$ plus non-asymptotic tail on $(0,2^{-18}]$), proving $C_{\RODT}^* \le 4.278$.
+  \item[(a)] \textbf{Two-term $\RODT$ bound ($C \le \frac{2139}{500} = 4.278$):} With $W_{\mathrm{DT},0}(p) = \frac{1853}{1000} + \frac{102}{25}(g(p)-1)$ and $C = \frac{2139}{500}$, $\Delta_{\RODT} > 0$ is certified on ALL of $[0,1]^2$ with zero asymptotic gaps ($8{,}737$ interior boxes + $5{,}611$ boundary-strip boxes + $79$ edge intervals, $0$ unresolved; Corner~1 $>+0.1006$; global 1D floor $W_{\mathrm{DT},0}(p) > h_2(V)/V$ certified down to $2^{-18}$ plus non-asymptotic tail on $(0,2^{-18}]$), proving $C_{\RODT}^* \le 4.278$.
   \item[(b)] \textbf{$C^\infty$ degree-4 $\RODT$ bound ($C \le \frac{4257}{1000} = 4.257$):} With $v = 4p(1-p)$ and
   \[
     W_{\mathrm{DT}}(p) = \frac{17539}{10000} + \frac{41772}{10000}(g(p)-1) + v(1-v)\!\left(-\frac{7649}{10000} + \frac{30569}{10000}v - \frac{45000}{10000}v^2 + \frac{22473}{10000}v^3\right),
   \]
-  $\Delta_{\RODT} > 0$ is certified on ALL of $[0,1]^2$ with zero asymptotic gaps ($16{,}707$ interior boxes + $10{,}609$ boundary-strip boxes + $123$ edge intervals, $0$ unresolved; Corner~1 $>+0.0596$; global 1D floor certified down to $2^{-10}$ plus non-asymptotic tail on $(0,2^{-10}]$), slashing Wan--Wright--Wu's $9.0$~\cite{wan2014decision} by $52.7\%$ to $C_{\RODT}^* \le 4.257$.
-  \item[(c)] \textbf{Explicit finite $\RODT$ witness ($C_{\RODT}^* > 4.239468$):} Dynamic programming over exact dyadic probabilities $k/256$ yields an explicit finite read-once decision tree $T^*$ with $\Prb[T^*=1] = 4/256 = 1/64$ whose exact 64-bit integer interval FEI ratio is certified in $[4.23946887, 4.23946888]$, strictly beating the $\mathrm{AND}_k$ limit $4.0$.
-  \item[(d)] \textbf{Strict separation of $\RODT$ and $\ROF$:} Combining Theorems~\ref{thm:rof} and~\ref{thm:rodt}(b)--(c) with Hod's lower bound~\cite{hod2017lexicographic} proves
+  $\Delta_{\RODT} > 0$ is certified on ALL of $[0,1]^2$ with zero asymptotic gaps ($13{,}633$ interior boxes + $6{,}520$ boundary-strip boxes + $123$ edge intervals, $0$ unresolved; Corner~1 $>+0.0596$; global 1D floor certified down to $2^{-10}$ plus non-asymptotic tail on $(0,2^{-10}]$), reducing Wan--Wright--Wu's $9.0$~\cite{wan2014decision} by $52.7\%$ to $C_{\RODT}^* \le 4.257$.
+  \item[(c)] \textbf{Explicit, independently checkable finite $\RODT$ witnesses ($C_{\RODT}^* > 4.239468$):}
+  \begin{itemize}
+    \item \emph{Hand-checkable 2-node exact-integer $\RODT$ ($> 4.159265 > 4$):} Define finite trees $A_0 = B_0 = x_1$, and for $t \ge 0$, $A_{t+1} = \mathrm{MUX}(x, 0, B_t)$ and $B_{t+1} = \mathrm{MUX}(x, A_t, \neg B_t)$ on disjoint variables. Their biases converge exponentially to $p_A = \frac{1}{5}, p_B = \frac{2}{5}$. At the fixed point, $A$ has $(w_0, w_{2a}) = (\frac{1}{4}, \frac{3}{8})$, $\beta_0 = \frac{5}{8}, \beta_2 = \frac{3}{4}, H_c(A) = \frac{11}{4} - \frac{3}{4}\log_2 3$; $B$ has $(w_0, w_{1a}, w_{2a}) = (\frac{1}{6}, \frac{1}{6}, \frac{1}{4})$, $\beta_0 = \frac{7}{12}, \beta_1 = \frac{1}{3}, \beta_2 = \frac{1}{2}, H_c(B) = \frac{3}{2} + \frac{1}{2}\log_2 3$. Solving the $2\times 2$ linear system cancels $\log_2 3$ identically (verified in Lean 4 as \texttt{rodt\_2node\_exact\_integer\_solution}), yielding the exact integers $\gamma(A) = 3$, $H_\nu(A) = 10$ (and $\gamma(B) = \frac{19}{6}, H_\nu(B) = \frac{29}{3} + \log_2 3$). Composing $5$ top conjunctions $\mathrm{MUX}(x, 0, \cdot)$ onto $A_{45}$ gives a finite $\RODT$ with certified ratio in $[4.15926522, 4.15926523]$ (limit $4.15929632 > 4$).
+    \item \emph{Compact 3-node $\RODT$ ($> 4.231942$):} Unrolling $A_{t+1} = \mathrm{MUX}(x, 0, B_t)$, $B_{t+1} = \mathrm{MUX}(x, A_t, C_t)$, $C_{t+1} = \mathrm{MUX}(x, B_t, \neg C_t)$ (fixed-point biases $\frac{1}{7}, \frac{2}{7}, \frac{3}{7}$) for $60$ rounds plus $3$ top conjunctions gives a finite $\RODT$ with certified ratio in $[4.23194245, 4.23194246]$ (limit $4.23285102$).
+    \item \emph{Dyadic $256$-grid finite $\RODT$ ($> 4.239468$):} Round-indexed dynamic programming over exact dyadic probabilities $k/256$ builds an explicit acyclic finite $\RODT$ $T^*$ of depth $37$ with $\Prb[T^*=1] = 4/256 = 1/64$ whose exact 64-bit integer interval FEI ratio is certified in $[4.23946887, 4.23946888]$.
+  \end{itemize}
+  \item[(d)] \textbf{Self-contained strict separation of $\RODT$ and $\ROF$:} Applying Lemma~\ref{lem:comp}(b) directly to two explicit $\{\mathrm{AND}_2,\mathrm{OR}_2\}$ read-once formulas establishes strict separation with zero external citation dependence: (i) the $204$-variable Tribes formula $\mathrm{OR}_{68}(\mathrm{AND}_3)$ has certified ratio in $[5.03479871, 5.03479872] > 4.257$; and (ii) starting from $F_0 = x_1$ and applying $24$ balanced self-compositions $F_{t+1} = G_t(F_t, F_t')$ along the explicit 24-gate sequence \texttt{OAAOAOOAAOAOOAOAAOOAAOOA} (\texttt{A}=$\mathrm{AND}_2$, \texttt{O}=$\mathrm{OR}_2$) gives a finite $\{\mathrm{AND}_2,\mathrm{OR}_2\}$ read-once formula with certified ratio in $[6.30223324, 6.30223325]$. Moreover, Hod's~\cite{hod2017lexicographic} lower bound $6.454784$ is achieved by iterating read-once $\{\mathrm{AND}_2,\mathrm{OR}_2,\mathrm{NOT}\}$ gates over independent disjoint copies of a read-once lexicographic leaf formula $L_p$ (every dyadic $\mathrm{lex}_{k/2^m}$ is a depth-$m$ read-once $\{\mathrm{AND}_2,\mathrm{OR}_2\}$ formula via $\mathrm{lex}_{p/2} = x_1 \land \mathrm{lex}_p$ and $\mathrm{lex}_{(1+p)/2} = x_1 \lor \mathrm{lex}_p$; a \emph{single} lexicographic function is an $\RODT$ and obeys Theorem~\ref{thm:rodt}(b), e.g.\ $\mathrm{lex}(3/8)$ has certified ratio $[1.77353374, 1.77353375] \le 4.257$, whereas composing disjoint copies through $\mathrm{AND}_2/\mathrm{OR}_2$ leaves $\RODT$ and stays in $\ROF$). Together,
   \begin{equation}\label{eq:separation}
-    4.239468 \;<\; C_{\RODT}^* \;\le\; 4.257 \;<\; 6.454784 \;<\; C_{\ROF}^* \;\le\; 6.469.
+    4.239468 \;<\; C_{\RODT}^* \;\le\; 4.257 \;<\; 6.302233 \;<\; 6.454784 \;<\; C_{\ROF}^* \;\le\; 6.469.
   \end{equation}
 \end{enumerate}
 \end{theorem}
@@ -334,13 +395,13 @@ Since $\phi^2 = 1 - \phi$, setting $p_1 = p_2 = \phi$ in \eqref{eq:and2_weights}
 
 Notice that $W_0(\phi) = 6.472 + 6.512(g(\phi)-1) \approx 6.57646$ sits within $0.00051$ of the exact golden-ratio floor $6.5759538$! This also explains why a uniform-measure read-once formula achieves only $\approx 6.455$ instead of $6.576$: iterating $\mathrm{NAND}_2$ at its fixed point $\phi$ requires generating leaf bias $\phi$ from uniform bits, incurring the Harper--Takagi edge-isoperimetric penalty $\gamma(L_\phi) > 1$ (e.g.\ a lexicographic leaf $L_\phi$ gives $(6.5759538 + H_\nu(L_\phi))/\gamma(L_\phi) = 6.4138455$, matching Hod's second construction).
 
-\section{Universal Extension to All 256 Three-Bit Gates via NPN Symmetry}\label{sec:3bit}
+\section{14-Class NPN Partition and Compact-Interior Certification for 3-Bit Gates}\label{sec:3bit}
 
 Because $W(1-p) = W(p)$, the contraction inequality \eqref{eq:gate_contract} is invariant under full \emph{NPN symmetry}: arbitrary input negations ($p_j \mapsto 1-p_j$), input permutations ($S_3$), and output complementation ($p_{\mathrm{out}} \mapsto 1-p_{\mathrm{out}}$). Exhaustive classification (formally proved in Lean 4 as \texttt{npn\_3bit\_exhaustive\_256}) partitions all $256$ three-bit Boolean functions into exactly \textbf{14 NPN classes} (Table~\ref{tab:npn}):
 \begin{itemize}
-  \item \textbf{5 trivial / $\mathrm{AND}_2$-reducible classes} (96 functions total): constant (\texttt{0}), dictator (\texttt{15}), $\mathrm{AND}_2$ (\texttt{3}), $\mathrm{AND}_3$ (\texttt{1}), and $x_2 \land (x_0 \lor x_1)$ (\texttt{7}). All 5 are already proved unconditionally on all of $(0,1)^3$ by Theorem~\ref{thm:rof}.
-  \item \textbf{4 $\mathrm{XOR}_2$-reducible classes} (56 functions total): $\mathrm{XOR}_2$ (\texttt{60}), $\mathrm{XOR}_3$ (\texttt{105}), $\neg x_2 \land (x_0 \oplus x_1)$ (\texttt{6}), and $x_2 \oplus (x_0 \lor x_1)$ (\texttt{30}). Under $(p_1,p_2)$, $\mathrm{XOR}_2$ obeys $v_{\mathrm{out}} = 1 - (1-v_1)(1-v_2)$ with normalized weights $w_{10} = \frac{v_1(1-v_2)}{v_{\mathrm{out}}}$, $w_{01} = \frac{(1-v_1)v_2}{v_{\mathrm{out}}}$, $w_{11} = \frac{v_1 v_2}{v_{\mathrm{out}}}$, and $\beta_j = v_j/v_{\mathrm{out}}$ (Lean 4 \texttt{xor2\_biased\_parseval}). Our exact integer certifier certifies $\Delta_{\mathrm{XOR}_2} > 0$ on $[\frac{1}{64},\frac{63}{64}]^2$ in just $1{,}250$ boxes ($0$ unresolved, minimum lower bound $> 0.00278$) at $C = 6.50, a = 6.90$.
-  \item \textbf{5 irreducible 3-bit classes} (104 functions total): $\mathrm{EXACT}_1$ (\texttt{22}), $\mathrm{MAJ}_3$ (\texttt{23}), $\mathrm{EQAND}$ (\texttt{24}), class~25 (\texttt{25}), and general biased $\mathrm{MUX}(x_2,x_1,x_0)$ (\texttt{27}). To certify these in exact 64-bit integer intervals without $1/V_{\mathrm{out}}$ wrapping or square roots, multiplying $\Delta_G$ by $V_{\mathrm{out}} > 0$ under $W(p) = C + a(g(p)-1)$ yields the \emph{division-free identity}
+  \item \textbf{5 trivial / $\mathrm{AND}_2$-reducible classes} (96 functions total): constant (\texttt{0}), dictator (\texttt{15}), $\mathrm{AND}_2$ (\texttt{3}), $\mathrm{AND}_3$ (\texttt{1}), and $x_2 \land (x_0 \lor x_1)$ (\texttt{7}). All 5 are proved unconditionally on all of $(0,1)^3$ by Theorem~\ref{thm:rof}.
+  \item \textbf{4 $\mathrm{XOR}_2$-reducible classes} (56 functions total): $\mathrm{XOR}_2$ (\texttt{60}), $\mathrm{XOR}_3$ (\texttt{105}), $\neg x_2 \land (x_0 \oplus x_1)$ (\texttt{6}), and $x_2 \oplus (x_0 \lor x_1)$ (\texttt{30}). Under $(p_1,p_2)$, $\mathrm{XOR}_2$ obeys $v_{\mathrm{out}} = 1 - (1-v_1)(1-v_2)$ with normalized weights $w_{10} = \frac{v_1(1-v_2)}{v_{\mathrm{out}}}$, $w_{01} = \frac{(1-v_1)v_2}{v_{\mathrm{out}}}$, $w_{11} = \frac{v_1 v_2}{v_{\mathrm{out}}}$, and $\beta_j = v_j/v_{\mathrm{out}}$ (Lean 4 \texttt{xor2\_biased\_parseval}). Our exact integer certifier certifies $\Delta_{\mathrm{XOR}_2} > 0$ on the compact interior $[\frac{1}{64},\frac{63}{64}]^2$ in $1{,}250$ boxes ($0$ unresolved, minimum lower bound $> 0.00278$) at $C = 6.50, a = 6.90$.
+  \item \textbf{5 irreducible 3-bit classes} (104 functions total): $\mathrm{EXACT}_1$ (\texttt{22}), $\mathrm{MAJ}_3$ (\texttt{23}), $\mathrm{EQAND}$ (\texttt{24}), class~25 (\texttt{25}), and general biased $\mathrm{MUX}(x_2,x_1,x_0)$ (\texttt{27}). To certify these on the compact interior $[\frac{1}{8},\frac{7}{8}]^3$ in exact 64-bit integer intervals without $1/V_{\mathrm{out}}$ wrapping or square roots, multiplying $\Delta_G$ by $V_{\mathrm{out}} > 0$ under $W(p) = C + a(g(p)-1)$ yields the \emph{division-free identity}
   \[
     V_{\mathrm{out}}\Delta_G \;=\; \sum_{j=0}^{2} P_j\bigl((C-a)v_j + a\,h_2(p_j)\bigr) - \bigl((C-a)V_{\mathrm{out}} + a\,h_2(p_{\mathrm{out}})\bigr) + \eta(V_{\mathrm{out}}) - \sum_{S\neq\emptyset}\eta\bigl(\widehat{\widetilde{G}}(S)^2\bigr),
   \]
@@ -352,35 +413,35 @@ Because $W(1-p) = W(p)$, the contraction inequality \eqref{eq:gate_contract} is 
   \footnotesize
   \begin{tabular}{@{}clrl@{}}
     \toprule
-    Mask & Canonical Gate & Size & Status at $C = 6.50, a = 6.90$ \\
+    Mask & Canonical Gate & Size & Domain \& Certification Status ($C = 6.50, a = 6.90$) \\
     \midrule
-    0, 15 & Constant, Dictator & 8 & Trivial ($\Delta \equiv 0$) \\
-    1, 3, 7 & $\mathrm{AND}_3$, $\mathrm{AND}_2$, $x_2 \land (x_0 \lor x_1)$ & 88 & Proved on $(0,1)^3$ (Theorem~\ref{thm:rof}) \\
-    60, 105, 6, 30 & $\mathrm{XOR}_2$, $\mathrm{XOR}_3$, $\neg x_2\land\mathrm{XOR}_2$, $x_2\oplus\mathrm{OR}_2$ & 56 & Certified via $\mathrm{XOR}_2$ ($1{,}250$ boxes, $0$ unres.) \\
-    22 & $\mathrm{EXACT}_1$ ($|x|=1$) & 16 & $[\frac{1}{8},\frac{7}{8}]^3$: $241$ cubes, $0$ unresolved \\
-    23 & $\mathrm{MAJ}_3$ (3-bit majority) & 8 & $[\frac{1}{8},\frac{7}{8}]^3$: $11{,}567$ cubes, $0$ unresolved \\
-    24 & $\mathrm{EQAND}$ ($x_0 = x_1 \neq x_2$) & 8 & $[\frac{1}{8},\frac{7}{8}]^3$: $1{,}936$ cubes, $0$ unresolved \\
-    25 & Class 25 (\texttt{0b00011001}) & 48 & $[\frac{1}{8},\frac{7}{8}]^3$: $3{,}410$ cubes, $0$ unresolved \\
-    27 & General biased $\mathrm{MUX}(x_2,x_1,x_0)$ & 24 & $[\frac{1}{8},\frac{7}{8}]^3$: $23{,}426$ cubes, $0$ unresolved \\
+    0, 15 & Constant, Dictator & 8 & Global $(0,1)^3$: trivial ($\Delta \equiv 0$) \\
+    1, 3, 7 & $\mathrm{AND}_3$, $\mathrm{AND}_2$, $x_2 \land (x_0 \lor x_1)$ & 88 & Global $(0,1)^3$: proved (Theorem~\ref{thm:rof}) \\
+    60, 105, 6, 30 & $\mathrm{XOR}_2$, $\mathrm{XOR}_3$, $\neg x_2\land\mathrm{XOR}_2$, $x_2\oplus\mathrm{OR}_2$ & 56 & Interior $[\frac{1}{64},\frac{63}{64}]^2$ via $\mathrm{XOR}_2$ ($1{,}250$ boxes, $0$ unres.) \\
+    22 & $\mathrm{EXACT}_1$ ($|x|=1$) & 16 & Interior $[\frac{1}{8},\frac{7}{8}]^3$: $241$ cubes, $0$ unresolved \\
+    23 & $\mathrm{MAJ}_3$ (3-bit majority) & 8 & Interior $[\frac{1}{8},\frac{7}{8}]^3$: $11{,}567$ cubes, $0$ unresolved \\
+    24 & $\mathrm{EQAND}$ ($x_0 = x_1 \neq x_2$) & 8 & Interior $[\frac{1}{8},\frac{7}{8}]^3$: $1{,}936$ cubes, $0$ unresolved \\
+    25 & Class 25 (\texttt{0b00011001}) & 48 & Interior $[\frac{1}{8},\frac{7}{8}]^3$: $3{,}410$ cubes, $0$ unresolved \\
+    27 & General biased $\mathrm{MUX}(x_2,x_1,x_0)$ & 24 & Interior $[\frac{1}{8},\frac{7}{8}]^3$: $23{,}426$ cubes, $0$ unresolved \\
     \midrule
-    \textbf{Total} & \textbf{14 NPN classes} & \textbf{256} & \textbf{Complete 3-bit coverage (interior + limits)} \\
+    \textbf{Total} & \textbf{14 NPN classes} & \textbf{256} & \textbf{Global for 5 classes; compact-interior for 9 (Rem.~\ref{rem:3bit_scope})} \\
     \bottomrule
   \end{tabular}
-  \caption{Complete 14-class NPN partition of all 256 three-bit Boolean gates under the two-term potential $W(p) = \frac{13}{2} + \frac{69}{10}(g(p)-1)$. Note: for the 5 irreducible classes, exact integer interval octrees certify $[\frac{1}{8},\frac{7}{8}]^3$ with $0$ unresolved cubes, while degenerate faces $p_i \to 0,1$ reduce smoothly to already-certified 2-bit gates; full 3D analytic corner strips on $(0,1)^3 \setminus [\frac{1}{8},\frac{7}{8}]^3$ remain an explicit engineering refinement (Remark~\ref{rem:3bit_scope}).}
+  \caption{Complete 14-class NPN partition of all 256 three-bit Boolean gates under the two-term potential $W(p) = \frac{13}{2} + \frac{69}{10}(g(p)-1)$. Only the first 5 classes (96 functions) are proved globally on $(0,1)^3$; the remaining 9 classes (4 $\mathrm{XOR}_2$-reducible and 5 irreducible) are certified strictly on compact interiors ($[\frac{1}{64},\frac{63}{64}]^2$ and $[\frac{1}{8},\frac{7}{8}]^3$, respectively), so this table does \emph{not} claim a global $(0,1)^3$ FEI theorem for arbitrary 3-bit gate formulas (Remark~\ref{rem:3bit_scope}).}
   \label{tab:npn}
 \end{table}
 
-\begin{remark}[Transparent scope for irreducible 3-bit boundary strips]\label{rem:3bit_scope}
-For all 5 irreducible 3-bit classes, our exact 64-bit integer interval octree certifies $\Delta_G > 0$ throughout $[\frac{1}{8},\frac{7}{8}]^3$ with $0$ unresolved cubes, and dense sampling down to $p_i \in \{0.002, 0.998\}$ finds minimum slack $\ge +0.0101$ across all 5 classes (with degenerate faces $p_i \to 0,1$ reducing to certified 2-bit gates $\mathrm{AND}_2, \mathrm{OR}_2, \mathrm{XOR}_2$). Unlike Theorem~\ref{thm:rof} and Theorem~\ref{thm:rodt}, where our 2D analytic boundary strips cover all of $(0,1)^2 \setminus [\frac{1}{64},\frac{63}{64}]^2$, we state the 3-bit interior certification on $[\frac{1}{8},\frac{7}{8}]^3$ explicitly rather than claiming a machine-checked 3D corner strip proof outside $[\frac{1}{8},\frac{7}{8}]^3$.
+\begin{remark}[Explicit scope boundary for $\mathrm{XOR}_2$ and irreducible 3-bit gates]\label{rem:3bit_scope}
+Unlike Theorems~\ref{thm:rof} and~\ref{thm:rodt}---where our analytic boundary bounds and zero-gap interval strips prove $\Delta > 0$ on ALL of $(0,1)^2$ and $[0,1]^2$---the certifications for $\mathrm{XOR}_2$ ($[\frac{1}{64},\frac{63}{64}]^2$) and the 5 irreducible 3-bit classes ($[\frac{1}{8},\frac{7}{8}]^3$) are restricted to compact interiors. Because Theorem~\ref{thm:lyapunov}(i) requires $\Delta_G \ge 0$ on the entire open cube $(0,1)^d$, Table~\ref{tab:npn} provides strong exact interior evidence (with dense sampling down to $p_i \in \{0.002, 0.998\}$ giving slack $\ge +0.0101$) rather than a completed global FEI theorem for arbitrary 3-bit gate formulas; extending the analytic 3D corner strips to $(0,1)^3 \setminus [\frac{1}{8},\frac{7}{8}]^3$ and $(0,1)^2 \setminus [\frac{1}{64},\frac{63}{64}]^2$ for $\mathrm{XOR}_2$ remains an explicit follow-up task.
 \end{remark}
 
 \section{Formal Verification, Reproducibility, and Open Problems}\label{sec:open}
 
 All formal and computational artifacts are publicly released under the MIT license at \url{https://github.com/lluiseriksson/fei-bellman-lyapunov}:
 \begin{itemize}
-  \item \texttt{lean/FEILyapunovCore.lean}: 20 standalone Lean 4.36.0 theorems (\texttt{0 sorry}, \texttt{0 warnings}, \texttt{0 Classical.choice}, \texttt{0 Lean.ofReduceBool}), verified automatically by GitHub Actions CI (Run~\texttt{\#46658972662}; full axiom audit in \texttt{data/lean\_axioms\_audit.txt}).
-  \item \texttt{python/verify\_fei\_lyapunov.py}: AST-audited (\texttt{0} float literals, \texttt{0} \texttt{float()} calls, \texttt{0} \texttt{math}/\texttt{numpy}/\texttt{scipy} imports) exact 64-bit outward-rounded integer interval verifier certifying Theorems~\ref{thm:rof}--\ref{thm:golden} and Table~\ref{tab:npn} (\texttt{data/verification\_summary.json}, \texttt{master\_sha256}: {\footnotesize\texttt{7a4b888798751d5e0466f6a73769238e}\allowbreak\texttt{dd0c8efbd8e926a3c96f61b8724a100d}}), plus exact integer FWHT cross-checks on $\mathrm{AND}_2(\mathrm{OR}_2)$ ($\gamma = 32/21$), $\mathrm{lex}(3/8)$ ($\gamma = 4/3$), and a 7-bit $\RODT$ ($\gamma = 49/32$).
-  \item \texttt{python/test\_fei\_lyapunov.py}: adversarial pytest suite including falsification checks (e.g.\ confirming $C = 6.40$ violates $\Delta_{\mathrm{AND}_2}$ at $(\phi,\phi)$).
+  \item \texttt{lean/FEILyapunovCore.lean}: 21 standalone Lean 4.36.0 theorems covering the discrete algebraic, structural induction, golden-ratio $\Z[\sqrt{5}]$, 2-node exact-integer $\RODT$, FWHT, and 256-function 3-bit NPN classification core (\texttt{0 sorry}, \texttt{0 warnings}, \texttt{0 Classical.choice}, \texttt{0 Lean.ofReduceBool}), verified automatically by GitHub Actions CI (full axiom audit in \texttt{data/lean\_axioms\_audit.txt}).
+  \item \texttt{python/verify\_fei\_lyapunov.py}: AST-audited (\texttt{0} float literals, \texttt{0} \texttt{float()} calls, \texttt{0} \texttt{math}/\texttt{numpy}/\texttt{scipy} imports) exact 64-bit outward-rounded integer interval verifier certifying Theorems~\ref{thm:rof}--\ref{thm:golden} and Table~\ref{tab:npn} (\texttt{data/verification\_summary.json}, \texttt{master\_sha256}: {\footnotesize\texttt{669e3063e2e481ec0636da6df2d86329}\allowbreak\texttt{6f1a27664ad6b0289411ae59fb0a269d}}), plus exact integer FWHT cross-checks on $\mathrm{AND}_2(\mathrm{OR}_2)$ ($\gamma = 32/21$), $\mathrm{lex}(3/8)$ ($\gamma = 4/3$), and a 7-bit $\RODT$ ($\gamma = 49/32$).
+  \item \texttt{python/test\_fei\_lyapunov.py}: 8-test adversarial pytest suite including falsification checks (confirming $C = 6.40$ violates $\Delta_{\mathrm{AND}_2}$ at $(\phi,\phi)$) and exact central-difference audits of all analytical interval gradient enclosures (\texttt{and2\_grad\_iv}, \texttt{mux\_half\_grad\_iv}, \texttt{\_rodt\_edge\_grad\_iv}).
 \end{itemize}
 
 We conclude with three concrete open problems suggested directly by our Bellman--Lyapunov framework:
@@ -389,7 +450,7 @@ Close the remaining $0.014$-bit gap $6.454784 < C_{\ROF}^* \le 6.469$ (and $4.23
 \end{openproblem}
 
 \begin{openproblem}[Higher-arity gates and the general FEI conjecture]
-Does our two-term elementary potential $W_0(p) = C + a(g(p)-1)$ (or a finite-parameter refinement) satisfy the heterogeneous product-measure contraction inequality \eqref{eq:gate_contract} for \emph{all} $4$-bit Boolean gates (3,982 $S_4$-inequivalent classes), or does there exist a $d$-bit non-read-once gate $G$ that violates $W_0$ at $C = 6.472$ and thereby breaks Hod's nine-year world record $C > 6.454784$ for general Boolean functions?
+Does our two-term elementary potential $W_0(p) = C + a(g(p)-1)$ (or a finite-parameter refinement) satisfy the heterogeneous product-measure contraction inequality \eqref{eq:gate_contract} globally on $(0,1)^d$ for all $3$-bit and $4$-bit Boolean gates, or does there exist a $d$-bit non-read-once gate $G$ that violates $W_0$ at $C = 6.472$ and thereby improves upon Hod's best known lower bound $C > 6.454784$ for general Boolean functions?
 \end{openproblem}
 
 \begin{openproblem}[Bellman--Lyapunov potentials for read-$k$ decision trees and quantum FEI]

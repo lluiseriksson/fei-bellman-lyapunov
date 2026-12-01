@@ -82,53 +82,48 @@ def rodt_delta(p1, p2):
 def make_fig1():
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.4))
 
-    # Panel (a): Tight FEI constant brackets & strict separation
+    # Panel (a): Tight FEI constant brackets & strict separation (globally proved classes only)
     classes = [
         "Read-Once\nDecision Trees\n(RODT)",
         "Read-Once Formulas\n{AND2, OR2, NOT}\n(ROF)",
-        "All 256 3-Bit Gates\n(14 NPN Classes:\nMAJ3, MUX, XOR3...)",
     ]
     y = np.arange(len(classes))
 
     # Previous best upper bounds
-    prev_hi = [9.000, 9.2135, 12.04]
-    prev_labels = ["WWW14: 9.00", "Shmalo 2026: 9.21", "OT13: >12"]
-    our_lo = [4.2395, 6.4548, 6.4548]
-    our_hi = [4.2570, 6.4690, 6.5000]
+    prev_hi = [9.000, 9.2135]
+    prev_labels = ["WWW14: 9.00", "Shmalo 2026: 9.21"]
+    our_lo = [4.2395, 6.4548]
+    our_hi = [4.2570, 6.4690]
 
     # Plot historical gap bars (light gray)
     ax1.barh(y, [p - l for p, l in zip(prev_hi, our_lo)], left=our_lo,
-             height=0.45, color="#dce4ef", edgecolor="#7f95b0", linewidth=1.0,
+             height=0.38, color="#dce4ef", edgecolor="#7f95b0", linewidth=1.0,
              label="Prior published gap (2011–Nov 2026)")
 
     # Plot our razor-thin certified brackets (bold crimson/navy)
     for i in range(len(classes)):
         ax1.plot([our_lo[i], our_hi[i]], [y[i], y[i]], color="#b81d24", linewidth=5.5, solid_capstyle="butt",
-                 label="Certified bracket (this work)" if i == 0 else None)
+                 label="Globally certified bracket (this work)" if i == 0 else None)
         ax1.scatter([our_lo[i]], [y[i]], color="#1f4e79", s=45, zorder=5,
                     label="Lower bound witness" if i == 0 else None)
         ax1.scatter([our_hi[i]], [y[i]], color="#b81d24", s=45, zorder=5,
                     label="Certified Lyapunov upper bound" if i == 0 else None)
-        if i == 0:
-            ax1.text(prev_hi[i] + 0.15, y[i] + 0.25, prev_labels[i], va="bottom", ha="left", fontsize=8, color="#4a5568")
-        else:
-            ax1.text(prev_hi[i] + 0.15, y[i], prev_labels[i], va="center", ha="left", fontsize=8, color="#4a5568")
+        ax1.text(prev_hi[i] + 0.15, y[i], prev_labels[i], va="center", ha="left", fontsize=8.2, color="#4a5568")
 
     # Annotate our brackets cleanly with zero overlap
-    ax1.text(4.25, -0.32, "[4.2395, 4.257]", ha="center", va="top", fontsize=8.3, fontweight="bold", color="#b81d24")
-    ax1.text(6.46, 1.30, "[6.4548, 6.469]", ha="center", va="bottom", fontsize=8.3, fontweight="bold", color="#b81d24")
-    ax1.text(6.48, 2.30, "[6.4548, 6.500]", ha="center", va="bottom", fontsize=8.3, fontweight="bold", color="#b81d24")
+    ax1.text(4.25, -0.28, "[4.2395, 4.257]", ha="center", va="top", fontsize=8.5, fontweight="bold", color="#b81d24")
+    ax1.text(6.46, 1.26, "[6.4548, 6.469]", ha="center", va="bottom", fontsize=8.5, fontweight="bold", color="#b81d24")
 
     # Highlight strict separation band [4.257, 6.4548]
     ax1.axvspan(4.257, 6.4548, color="#fef3c7", alpha=0.55, zorder=0)
     ax1.text(5.356, 0.50, "Strict separation\n> 2.19 bits", ha="center", va="center",
-             fontsize=7.8, fontweight="bold", color="#92400e",
-             bbox=dict(boxstyle="round,pad=0.20", fc="#fffbeb", ec="#d97706", lw=0.8))
+             fontsize=8.2, fontweight="bold", color="#92400e",
+             bbox=dict(boxstyle="round,pad=0.22", fc="#fffbeb", ec="#d97706", lw=0.8))
 
     ax1.set_yticks(y)
     ax1.set_yticklabels(classes)
-    ax1.set_xlim(3.5, 14.3)
-    ax1.set_ylim(-0.78, 2.75)
+    ax1.set_xlim(3.5, 11.4)
+    ax1.set_ylim(-0.62, 1.62)
     ax1.set_xlabel("Fourier Entropy–Influence constant $C$ (bits)")
     ax1.set_title("(a) Gap Collapse & Strict Class Separation")
     ax1.grid(axis="x", linestyle="--", alpha=0.4)
