@@ -1,6 +1,6 @@
-# Lean 4.36.0 Axiom Audit — GitHub Actions CI Run #46658972662 (ubuntu-latest, -DwarningAsError=true)
+# Lean 4.36.0 Axiom Audit — GitHub Actions CI Run #46665303686 (ubuntu-latest, -DwarningAsError=true)
 # Command: lean -DwarningAsError=true FEILyapunovCore.lean
-# Result: 20/20 theorems verified, 0 sorry, 0 warnings, 0 Classical.choice, 0 Lean.ofReduceBool
+# Result: 21/21 theorems verified, 0 sorry, 0 warnings, 0 Classical.choice, 0 Lean.ofReduceBool
 
 'FEILyapunov.ro_and2_step_induction' depends on axioms: [propext, Quot.sound]
 'FEILyapunov.balanced_subtractive_fei' depends on axioms: [propext, Quot.sound]
@@ -22,3 +22,4 @@
 'FEILyapunov.fwht_and2or2_exact' depends on axioms: [propext]
 'FEILyapunov.fwht_maj3_and_mux3_exact' depends on axioms: [propext]
 'FEILyapunov.npn_3bit_exhaustive_256' depends on axioms: [propext]
+'FEILyapunov.rodt_2node_exact_integer_solution' does not depend on any axioms
