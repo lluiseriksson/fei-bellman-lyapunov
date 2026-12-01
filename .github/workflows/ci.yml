@@ -1,0 +1,37 @@
+name: FEI Bellman-Lyapunov Formal & Exact Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lean4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Compile FEILyapunovCore.lean with -DwarningAsError=true & Audit Axioms
+        working-directory: lean
+        run: |
+          lean --version
+          lean -DwarningAsError=true FEILyapunovCore.lean | tee ../data/lean_axioms_audit_ci.txt
+          ! grep -i "sorry" FEILyapunovCore.lean
+          ! grep -i "Classical.choice" ../data/lean_axioms_audit_ci.txt
+          ! grep -i "sorryAx" ../data/lean_axioms_audit_ci.txt
+
+  python-exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run AST-Pure Zero-Float Adversarial Test Suite
+        run: pytest -v python/test_fei_lyapunov.py

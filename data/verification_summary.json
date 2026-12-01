@@ -1,0 +1,169 @@
+{
+  "ast_audit": {
+    "float_literals": 0,
+    "float_calls": 0,
+    "banned_imports": []
+  },
+  "constants": {
+    "ln2_iv": "[0.693147180559, 0.693147180560]",
+    "e_iv": "[2.718281828459, 2.718281828460]",
+    "eta_max_hi": "[0.5307378454, 0.5307378455]"
+  },
+  "cert1_rof_2term": {
+    "C": "809/125 (6.472)",
+    "a": "814/125 (6.512)",
+    "domain": "ALL of (0, 1)^2 (zero asymptotic O(.) gaps)",
+    "interior_boxes": 4043,
+    "boundary_strip_boxes": 3959,
+    "unresolved_boxes": 0,
+    "min_Delta_interior_lo": "[0.00000009, 0.00000010]",
+    "min_Delta_strip_lo": "[0.00000004, 0.00000005]",
+    "nonasymp_cornerA_delta_over_beta2_lo": "[0.656746, 0.656747]",
+    "nonasymp_topTail_delta_over_beta2_lo": "[1.124653, 1.124654]",
+    "boundary_W_ge_h2V_boxes": 5,
+    "boundary_min_lo": "[4.69899986, 4.69899987]",
+    "nonasymp_1d_floor_tail_lo": "[6.611112, 6.611113]",
+    "limit_p2_to_0_boxes": 38,
+    "limit_p2_to_0_min_lo": "[0.00230307, 0.00230308]"
+  },
+  "cert2_rof_smooth_poly2": {
+    "C": "6469/1000 (6.469)",
+    "a": "7839/1000 (7.839)",
+    "poly_c_over_1000": [
+      -2238,
+      2044
+    ],
+    "domain": "ALL of (0, 1)^2 (zero asymptotic O(.) gaps)",
+    "interior_boxes": 8947,
+    "boundary_strip_boxes": 4200,
+    "unresolved_boxes": 0,
+    "min_Delta_interior_lo": "[0.00000001, 0.00000002]",
+    "min_Delta_strip_lo": "[0.00000937, 0.00000938]",
+    "nonasymp_cornerA_delta_over_beta2_lo": "[0.736080, 0.736081]",
+    "nonasymp_topTail_delta_over_beta2_lo": "[3.253995, 3.253996]",
+    "boundary_W_ge_h2V_boxes": 5,
+    "nonasymp_1d_floor_tail_lo": "[7.602367, 7.602368]",
+    "limit_p2_to_0_boxes": 69,
+    "limit_p2_to_0_min_lo": "[0.00177512, 0.00177513]"
+  },
+  "cert3a_rodt_2term": {
+    "C": "2139/500 (4.278)",
+    "w0": "1853/1000 (1.853)",
+    "a": "102/25 (4.08)",
+    "domain": "ALL of [0, 1]^2 (zero asymptotic O(.) gaps)",
+    "interior_boxes": 10441,
+    "boundary_strip_boxes": 9049,
+    "interior_unresolved": 0,
+    "interior_min_lo": "[0.00000110, 0.00000111]",
+    "strip_min_lo": "[0.00000017, 0.00000018]",
+    "nonasymp_corner1_lo": "[0.100657, 0.100658]",
+    "edge_p1_0_boxes": 79,
+    "edge_unresolved": 0,
+    "edge_min_lo": "[0.00011750, 0.00011751]",
+    "boundary_W_ge_h2V_boxes_to_2m18": 1422,
+    "boundary_W_ge_h2V_min_lo": "[0.00000092, 0.00000093]",
+    "nonasymp_1d_floor_tail_2m18_lo": "[0.161848, 0.161849]"
+  },
+  "cert3b_rodt_smooth_poly4": {
+    "C": "4257/1000 (4.257)",
+    "w0": "17539/10000 (1.7539)",
+    "a": "41772/10000 (4.1772)",
+    "poly_c_over_10000": [
+      -7649,
+      30569,
+      -45000,
+      22473
+    ],
+    "domain": "ALL of [0, 1]^2 (zero asymptotic O(.) gaps)",
+    "interior_boxes": 16707,
+    "boundary_strip_boxes": 10609,
+    "interior_unresolved": 0,
+    "interior_min_lo": "[0.00000021, 0.00000022]",
+    "strip_min_lo": "[0.00000026, 0.00000027]",
+    "nonasymp_corner1_lo": "[0.059696, 0.059697]",
+    "edge_p1_0_boxes": 123,
+    "edge_unresolved": 0,
+    "edge_min_lo": "[0.00001311, 0.00001312]",
+    "boundary_W_ge_h2V_boxes_to_2m10": 782,
+    "boundary_W_ge_h2V_min_lo": "[0.00000087, 0.00000088]",
+    "nonasymp_1d_floor_tail_2m10_lo": "[0.079166, 0.079167]"
+  },
+  "cert4_rodt_witness_and_fwht": {
+    "rodt_witness_p": "4/256",
+    "rodt_witness_ratio_iv": "[4.2394688735, 4.2394688736]",
+    "rodt_witness_gamma_iv": "[6.76412323, 6.76412324]",
+    "rodt_witness_H_nu_iv": "[23.25619379, 23.25619380]",
+    "rodt_witness_top_node": "('MUX', 0, 8)",
+    "direct_fwht_identities": {
+      "AND2_OR2_exact_p": "9/16",
+      "AND2_OR2_exact_gamma": "32/21",
+      "AND2_OR2_H_nu": "[3.26020135, 3.26020136]",
+      "lex_3_8_exact_p": "3/8",
+      "lex_3_8_exact_gamma": "4/3",
+      "lex_3_8_H_nu": "[2.00493559, 2.00493560]",
+      "RODT_7bit_exact_p": "1/2",
+      "RODT_7bit_exact_gamma": "49/32",
+      "RODT_7bit_H_nu": "[3.09191718, 3.09191719]"
+    }
+  },
+  "cert5_all_256_3bit_gates": {
+    "total_functions": 256,
+    "total_npn_classes": 14,
+    "npn_class_sizes": {
+      "0": 2,
+      "1": 16,
+      "3": 24,
+      "6": 24,
+      "7": 48,
+      "15": 6,
+      "22": 16,
+      "23": 8,
+      "24": 8,
+      "25": 48,
+      "27": 24,
+      "30": 24,
+      "60": 6,
+      "105": 2
+    },
+    "C": "13/2 (6.50)",
+    "a": "69/10 (6.90)",
+    "xor2_certified_boxes": 1250,
+    "xor2_unresolved": 0,
+    "xor2_min_lo": "[0.00278032, 0.00278033]",
+    "irreducible_3bit_domain": "[1/8, 7/8]^3",
+    "irreducible_3bit_octrees": {
+      "EXACT1_mask22": {
+        "certified_cubes": 241,
+        "unresolved_cubes": 0,
+        "min_Delta_lo": "[0.00108693, 0.00108694]"
+      },
+      "MAJ3_mask23": {
+        "certified_cubes": 11567,
+        "unresolved_cubes": 0,
+        "min_Delta_lo": "[0.00001016, 0.00001017]"
+      },
+      "EQAND_mask24": {
+        "certified_cubes": 1936,
+        "unresolved_cubes": 0,
+        "min_Delta_lo": "[0.00026383, 0.00026384]"
+      },
+      "CLASS25_mask25": {
+        "certified_cubes": 3410,
+        "unresolved_cubes": 0,
+        "min_Delta_lo": "[0.00006667, 0.00006668]"
+      },
+      "MUX_mask27": {
+        "certified_cubes": 23426,
+        "unresolved_cubes": 0,
+        "min_Delta_lo": "[0.00000380, 0.00000381]"
+      }
+    }
+  },
+  "cert6_golden_ratio_bottleneck": {
+    "phi_iv": "[0.6180339887, 0.6180339888]",
+    "beta_phi_iv": "[1.2360679774, 1.2360679775]",
+    "Hc_phi_iv": "[1.5523721117, 1.5523721118]",
+    "core_phi_iv": "[6.5759537915, 6.5759537916]"
+  },
+  "master_sha256": "7a4b888798751d5e0466f6a73769238edd0c8efbd8e926a3c96f61b8724a100d"
+}
