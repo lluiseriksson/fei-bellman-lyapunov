@@ -1,0 +1,24 @@
+# Lean 4.36.0 Axiom Audit — GitHub Actions CI Run #46658972662 (ubuntu-latest, -DwarningAsError=true)
+# Command: lean -DwarningAsError=true FEILyapunovCore.lean
+# Result: 20/20 theorems verified, 0 sorry, 0 warnings, 0 Classical.choice, 0 Lean.ofReduceBool
+
+'FEILyapunov.ro_and2_step_induction' depends on axioms: [propext, Quot.sound]
+'FEILyapunov.balanced_subtractive_fei' depends on axioms: [propext, Quot.sound]
+'FEILyapunov.full_fei_from_boundary' depends on axioms: [propext, Quot.sound]
+'FEILyapunov.rodt_mux_step_induction' depends on axioms: [propext, Quot.sound]
+'FEILyapunov.product_measure_weighted_fei_step' depends on axioms: [propext, Quot.sound]
+'FEILyapunov.and2_biased_parseval' depends on axioms: [propext, Quot.sound]
+'FEILyapunov.and2_beta_expansion_excess' depends on axioms: [propext, Quot.sound]
+'FEILyapunov.mux_half_parseval' depends on axioms: [propext, Quot.sound]
+'FEILyapunov.xor2_biased_parseval' depends on axioms: [propext, Quot.sound]
+'FEILyapunov.golden_ratio_fixed_point' does not depend on any axioms
+'FEILyapunov.golden_ratio_weight_sum' does not depend on any axioms
+'FEILyapunov.golden_ratio_beta_identity' does not depend on any axioms
+'FEILyapunov.corner_dominance_rof_2term' does not depend on any axioms
+'FEILyapunov.corner_dominance_rof_poly2' does not depend on any axioms
+'FEILyapunov.corner_dominance_rodt' does not depend on any axioms
+'FEILyapunov.strict_class_separation_chain' does not depend on any axioms
+'FEILyapunov.fwht_lex38_exact' depends on axioms: [propext]
+'FEILyapunov.fwht_and2or2_exact' depends on axioms: [propext]
+'FEILyapunov.fwht_maj3_and_mux3_exact' depends on axioms: [propext]
+'FEILyapunov.npn_3bit_exhaustive_256' depends on axioms: [propext]

@@ -378,7 +378,7 @@ For all 5 irreducible 3-bit classes, our exact 64-bit integer interval octree ce
 
 All formal and computational artifacts are publicly released under the MIT license at \url{https://github.com/lluiseriksson/fei-bellman-lyapunov}:
 \begin{itemize}
-  \item \texttt{lean/FEILyapunovCore.lean}: 20 standalone Lean 4.36.0 theorems (\texttt{0 sorry}, \texttt{0 warnings}, \texttt{0 Classical.choice}), verified automatically by GitHub Actions CI.
+  \item \texttt{lean/FEILyapunovCore.lean}: 20 standalone Lean 4.36.0 theorems (\texttt{0 sorry}, \texttt{0 warnings}, \texttt{0 Classical.choice}, \texttt{0 Lean.ofReduceBool}), verified automatically by GitHub Actions CI (Run~\texttt{\#46658972662}; full axiom audit in \texttt{data/lean\_axioms\_audit.txt}).
   \item \texttt{python/verify\_fei\_lyapunov.py}: AST-audited (\texttt{0} float literals, \texttt{0} \texttt{float()} calls, \texttt{0} \texttt{math}/\texttt{numpy}/\texttt{scipy} imports) exact 64-bit outward-rounded integer interval verifier certifying Theorems~\ref{thm:rof}--\ref{thm:golden} and Table~\ref{tab:npn} (\texttt{data/verification\_summary.json}, \texttt{master\_sha256}: {\footnotesize\texttt{7a4b888798751d5e0466f6a73769238e}\allowbreak\texttt{dd0c8efbd8e926a3c96f61b8724a100d}}), plus exact integer FWHT cross-checks on $\mathrm{AND}_2(\mathrm{OR}_2)$ ($\gamma = 32/21$), $\mathrm{lex}(3/8)$ ($\gamma = 4/3$), and a 7-bit $\RODT$ ($\gamma = 49/32$).
   \item \texttt{python/test\_fei\_lyapunov.py}: adversarial pytest suite including falsification checks (e.g.\ confirming $C = 6.40$ violates $\Delta_{\mathrm{AND}_2}$ at $(\phi,\phi)$).
 \end{itemize}
