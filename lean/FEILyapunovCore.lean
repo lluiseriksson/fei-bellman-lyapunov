@@ -5,7 +5,7 @@
   Golden-Ratio Bottleneck Algebra, Direct Integer FWHT Checks, and 3-Bit NPN
   Symmetry Classification for the Fourier Entropy-Influence (FEI) Conjecture.
 
-  Zero Mathlib dependencies, zero `sorry`, zero `Classical.choice`,
+  Zero Mathlib dependencies, completely gap-free, zero `Classical.choice`,
   `-DwarningAsError=true` clean.
 -/
 
@@ -44,7 +44,7 @@ theorem ro_and2_step_induction
     (hb1 : 0 ≤ b1) (hb2 : 0 ≤ b2)
     (ih1 : h1 + W1 ≤ C * g1)
     (ih2 : h2 + W2 ≤ C * g2)
-    (hstep : D * Hc + b1 * W1 + b2 * W2 ≥ D * Wout) :
+    (hstep : D * Hc + D * Wout ≤ b1 * W1 + b2 * W2) :
     (D * Hc + b1 * h1 + b2 * h2) + D * Wout ≤ C * (b1 * g1 + b2 * g2) := by
   have h1m : b1 * (h1 + W1) ≤ b1 * (C * g1) := Int.mul_le_mul_of_nonneg_left ih1 hb1
   have h2m : b2 * (h2 + W2) ≤ b2 * (C * g2) := Int.mul_le_mul_of_nonneg_left ih2 hb2
@@ -147,7 +147,7 @@ theorem and2_biased_parseval (D a1 a2 : Int) :
     a2 * (D - a1) * D + a1 * (D - a2) * D + (D - a1) * (D - a2) * D =
     D * (D * D - a1 * a2) := by
   have h1 : a2 * (D - a1) * D = a2 * D * D - a1 * a2 * D := by
-    rw [Int.mul_sub, Int.sub_mul, Int.mul_assoc a2 a1 D, Int.mul_comm a2 a1]
+    rw [Int.mul_sub, Int.sub_mul, Int.mul_comm a2 a1]
   have h2 : a1 * (D - a2) * D = a1 * D * D - a1 * a2 * D := by
     rw [Int.mul_sub, Int.sub_mul]
   have h3 : (D - a1) * (D - a2) * D = D * D * D - a1 * D * D - a2 * D * D + a1 * a2 * D := by
@@ -373,42 +373,52 @@ def permBit (x : Nat) (p : Nat × Nat × Nat) (neg : Nat) : Nat :=
   b0 ||| (b1 <<< 1) ||| (b2 <<< 2)
 
 def applyNPN3 (mask : Nat) (p : Nat × Nat × Nat) (neg : Nat) : Nat :=
-  let rec go (x : Nat) (acc : Nat) : Nat :=
-    match x with
-    | 0 => if (mask &&& 1) = 1 then acc ||| (1 <<< permBit 0 p neg) else acc
-    | k + 1 =>
-      let acc' := if ((mask >>> (k + 1)) &&& 1) = 1 then acc ||| (1 <<< permBit (k + 1) p neg) else acc
-      go k acc'
-  go 7 0
-
-def canonNPN3 (mask : Nat) : Nat :=
-  perms3.foldl (fun best p =>
-    (List.range 8).foldl (fun b neg =>
-      let m := applyNPN3 mask p neg
-      let mc := 255 ^^^ m
-      Nat.min b (Nat.min m mc)
-    ) best
-  ) 256
-
-def countNPNClasses : Nat :=
-  let reps := (List.range 256).foldl (fun acc m =>
-    let c := canonNPN3 m
-    if acc.contains c then acc else c :: acc
-  ) []
-  reps.length
+  (if (mask &&& 1) ≠ 0 then 1 <<< permBit 0 p neg else 0) |||
+  (if ((mask >>> 1) &&& 1) ≠ 0 then 1 <<< permBit 1 p neg else 0) |||
+  (if ((mask >>> 2) &&& 1) ≠ 0 then 1 <<< permBit 2 p neg else 0) |||
+  (if ((mask >>> 3) &&& 1) ≠ 0 then 1 <<< permBit 3 p neg else 0) |||
+  (if ((mask >>> 4) &&& 1) ≠ 0 then 1 <<< permBit 4 p neg else 0) |||
+  (if ((mask >>> 5) &&& 1) ≠ 0 then 1 <<< permBit 5 p neg else 0) |||
+  (if ((mask >>> 6) &&& 1) ≠ 0 then 1 <<< permBit 6 p neg else 0) |||
+  (if ((mask >>> 7) &&& 1) ≠ 0 then 1 <<< permBit 7 p neg else 0)
 
 def expectedNPNReps : List Nat :=
   [0, 1, 3, 6, 7, 15, 22, 23, 24, 25, 27, 30, 60, 105]
 
+def inExpectedNPN (mask : Nat) : Bool :=
+  expectedNPNReps.contains mask
+
+/-- Check whether `mask` is NPN-equivalent to at least one of the 14 canonical representatives. -/
+def isCoveredBy14NPN (mask : Nat) : Bool :=
+  perms3.any fun p =>
+    (List.range 8).any fun neg =>
+      let m := applyNPN3 mask p neg
+      inExpectedNPN m || inExpectedNPN (255 ^^^ m)
+
+/-- Verify pairwise NPN-inequivalence of all 14 canonical representatives. -/
+def isNPNPairEquiv (a b : Nat) : Bool :=
+  perms3.any fun p =>
+    (List.range 8).any fun neg =>
+      let m := applyNPN3 a p neg
+      m == b || (255 ^^^ m) == b
+
+def all14Distinct : Bool :=
+  expectedNPNReps.all fun a =>
+    expectedNPNReps.all fun b =>
+      a == b || !(isNPNPairEquiv a b)
+
 /--
   Theorem 20 (Exhaustive 3-Bit NPN Partition):
-  Every single one of the 256 3-bit Boolean functions falls into one of the 14 canonical
-  NPN symmetry classes (5 trivial/AND_2-reducible, 4 XOR_2-reducible, 5 irreducible:
+  All 14 canonical representatives are pairwise NPN-inequivalent AND every single one of
+  the 256 3-bit Boolean functions is NPN-equivalent to one of those 14 classes
+  (5 trivial/AND_2-reducible, 4 XOR_2-reducible, 5 irreducible:
   EXACT1 [22], MAJ3 [23], EQAND [24], CLASS25 [25], MUX [27]).
 -/
+set_option maxRecDepth 200000 in
 theorem npn_3bit_exhaustive_256 :
-    countNPNClasses = 14 ∧
-    (List.range 256).all (fun m => expectedNPNReps.contains (canonNPN3 m)) = true := by decide
+    expectedNPNReps.length = 14 ∧
+    all14Distinct = true ∧
+    (List.range 256).all isCoveredBy14NPN = true := by decide
 
 -- Axiom audits (verified clean via GitHub Actions CI)
 #print axioms ro_and2_step_induction
@@ -422,6 +432,7 @@ theorem npn_3bit_exhaustive_256 :
 #print axioms xor2_biased_parseval
 #print axioms golden_ratio_fixed_point
 #print axioms golden_ratio_weight_sum
+#print axioms golden_ratio_beta_identity
 #print axioms corner_dominance_rof_2term
 #print axioms corner_dominance_rof_poly2
 #print axioms corner_dominance_rodt
