@@ -136,6 +136,10 @@
     },
     "C": "13/2 (6.50)",
     "a": "69/10 (6.90)",
+    "and2_global_interior_boxes": 2797,
+    "and2_global_strip_boxes": 3562,
+    "and2_global_unresolved": 0,
+    "xor2_domain": "[1/64, 63/64]^2",
     "xor2_certified_boxes": 1250,
     "xor2_unresolved": 0,
     "xor2_min_lo": "[0.00278032, 0.00278033]",
@@ -174,5 +178,5 @@
     "Hc_phi_iv": "[1.5523721117, 1.5523721118]",
     "core_phi_iv": "[6.5759537915, 6.5759537916]"
   },
-  "master_sha256": "669e3063e2e481ec0636da6df2d863296f1a27664ad6b0289411ae59fb0a269d"
+  "master_sha256": "8abaa790bfaf061bf9d5bca0a8e5506c6f12750d2f9d7ad279ae0c34210632f7"
 }

@@ -89,9 +89,9 @@ def make_fig1():
     ]
     y = np.arange(len(classes))
 
-    # Previous best upper bounds
-    prev_hi = [9.000, 9.2135]
-    prev_labels = ["WWW14: 9.00", "Shmalo 2026: 9.21"]
+    # Previous best upper bounds (OWZ11 Thm 3: 4.88 for RODT; Shmalo Nov. 2026: 9.2135 for ROF)
+    prev_hi = [4.8800, 9.2135]
+    prev_labels = ["OWZ11: 4.88", "Shmalo 2026: 9.21"]
     our_lo = [4.2395, 6.4548]
     our_hi = [4.2570, 6.4690]
 

@@ -1440,6 +1440,7 @@ def gate3_delta_box(pot, bits, box):
                     pmin = val
         h2j = h2_iv(box[j][0], box[j][1])
         term = iv_add(iv_mul(ca_iv, v_j[j]), iv_mul(pot.a_iv, h2j))
+        assert term[0] >= 0, "Expected non-negative (C-a)*v_j + a*h2(p_j) on [1/8, 7/8]"
         lhs_lo += mul_lo(pmin, term[0])
 
     h2o = h2_iv(po_lo, po_hi)
@@ -2050,10 +2051,15 @@ def run_all_certificates():
           f"3-node={sep_witnesses['rodt_3node_1_7_2_7_3_7_plus3_ratio_iv']}; "
           f"ROF bal-24={sep_witnesses['rof_balanced_depth24_ratio_iv']}", flush=True)
 
-    # --- CERT 5: ALL 256 3-Bit Gates (14 NPN Classes) + XOR_2 + 5 Irreducible 3-Bit Octree ---
+    # --- CERT 5: ALL 256 3-Bit Gates (14 NPN Classes) + global AND_2 + interior XOR_2 + 5 Irreducible 3-Bit Octree ---
     npn_map = classify_3bit_npn()
     assert len(npn_map) == 14 and sum(npn_map.values()) == 256
     pot_3bit = SmoothLyapunovPotential("3bit_2term_650", (13, 2), (13, 2), (69, 10))
+    # Also certify AND_2 globally under the EXACT SAME C=6.50, a=6.90 potential so Table 1 is self-consistent!
+    c5a, u5a, m5a = certify_and2_interior(pot_3bit, delta_shift=6, min_width_shift=16)
+    (ca5a, ua5a, ma5a, t1d5a), (cb5a, ub5a, mb5a) = certify_1d_limit_and_boundary(pot_3bit, delta_shift=6, floor_shift=6)
+    bs5a, bu5a, bm5a, corA5a, topT5a = certify_and2_nonasymp_boundaries(pot_3bit, delta1_shift=6, delta2_shift=12)
+    assert u5a == 0 and ua5a == 0 and ub5a == 0 and bu5a == 0
     cx, ux, mx = certify_xor2(pot_3bit, delta_shift=6, min_width_shift=12)
     assert ux == 0, f"XOR_2 unresolved: {ux}"
     irred_results = {}
@@ -2072,6 +2078,10 @@ def run_all_certificates():
         "npn_class_sizes": {str(k): v for k, v in npn_map.items()},
         "C": "13/2 (6.50)",
         "a": "69/10 (6.90)",
+        "and2_global_interior_boxes": c5a,
+        "and2_global_strip_boxes": bs5a,
+        "and2_global_unresolved": u5a + bu5a,
+        "xor2_domain": "[1/64, 63/64]^2",
         "xor2_certified_boxes": cx,
         "xor2_unresolved": ux,
         "xor2_min_lo": fmt_pt(mx, 8),

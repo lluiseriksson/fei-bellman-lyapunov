@@ -266,15 +266,18 @@ theorem corner_dominance_rodt :
 /--
   Theorem 16 (Strict Structural Class Separation Chain):
     4 < 4.239468 (our RODT witness) < 4.257 (our RODT upper bound)
-      < 6.278944 (O'Donnell-Tan) < 6.454784 (Hod)
+      < 4.88 (OWZ11 RODT upper bound) < 6.278944 (O'Donnell-Tan)
+      < 6.302233 (our self-contained ROF) < 6.454784 (Hod)
       < 6.469 (our ROF 4-term C^inf) < 6.472 (our ROF 2-term) < 6.50 (3-bit gates)
-      < 9.0 (Wan-Wright-Wu RODT) < 9.2135 (Shmalo ROF).
+      < 9.0 (Wan-Wright-Wu read-k at k=1) < 9.2135 (Shmalo ROF).
 -/
 theorem strict_class_separation_chain :
     (4000000 : Int) < 4239468 ∧
     (4239468 : Int) < 4257000 ∧
-    (4257000 : Int) < 6278944 ∧
-    (6278944 : Int) < 6454784 ∧
+    (4257000 : Int) < 4880000 ∧
+    (4880000 : Int) < 6278944 ∧
+    (6278944 : Int) < 6302233 ∧
+    (6302233 : Int) < 6454784 ∧
     (6454784 : Int) < 6469000 ∧
     (6469000 : Int) < 6472000 ∧
     (6472000 : Int) < 6500000 ∧
